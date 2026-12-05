@@ -115,7 +115,7 @@
   let map, tileLayer, routeGroup, markerGroup, markerById = {};
 
   function initMap() {
-    map = L.map("map", {
+    map = L.map("leafletMap", {
       zoomControl: true,
       scrollWheelZoom: false,
       attributionControl: true,
@@ -283,7 +283,7 @@
       map.setView(pts[0], 13);
       return;
     }
-    map.fitBounds(L.latLngBounds(pts).pad(0.16), { animate: false });
+    map.fitBounds(L.latLngBounds(pts).pad(0.06), { animate: false });
   }
 
   function highlight(id, on) {
@@ -368,8 +368,8 @@
         <h4>全程合计</h4>
         <p class="dc-d">4 天 · 不含停留</p>
         <p class="dc-n">${fmt(totOsrm)}<small>km</small></p>
-        <p class="dc-plan">计划 ${fmt0(totPlan)} km · 9 时 20 分</p>
-        <p class="dc-delta ok">${totOsrm ? fmt(((totOsrm - totPlan) / totPlan) * 100, 0) : "—"}% vs 计划</p>
+        <p class="dc-plan">原文约 820 km · 9 时 20 分（分段合计 ${fmt0(totPlan)} km）</p>
+        <p class="dc-delta ok">${totOsrm ? ((totOsrm - 820) / 820 * 100 >= 0 ? "+" : "") + fmt((totOsrm - 820) / 820 * 100, 0) : "—"}% vs 原文 820 km</p>
       </div>`;
 
     $("#driveNote").textContent =
