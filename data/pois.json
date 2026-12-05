@@ -1,133 +1,45 @@
 {
-  "source": "assets/data.js — 坐标来自 OpenStreetMap（Nominatim / Photon / 直接匹配 OSM 对象）",
-  "note": "precise=false 表示按文中描述定位到街区级，非精确门店坐标",
-  "count": 14,
+  "source": "assets/data.js — 坐标来自 OpenStreetMap（Nominatim / Photon / Overpass 直接匹配 OSM 对象）",
+  "note": "precise=false 表示按原文描述定位到街区级，非精确门店坐标；地图上以虚线圆圈标记",
+  "count": 19,
   "pois": [
-    {
-      "id": "mct",
-      "name": "马斯喀特国际机场 MCT",
-      "name_en": "Muscat International Airport",
-      "category": "airport",
-      "lat": 23.5995,
-      "lon": 58.2738,
-      "precise": true
-    },
-    {
-      "id": "nizwa_hotel",
-      "name": "尼兹瓦老城住宿",
-      "name_en": "Nizwa old town lodging",
-      "category": "stay",
-      "lat": 22.934,
-      "lon": 57.53,
-      "precise": false
-    },
-    {
-      "id": "souq",
-      "name": "尼兹瓦集市 · 山羊市场",
-      "name_en": "Nizwa Souq / Friday goat market",
-      "category": "sight",
-      "lat": 22.9343,
-      "lon": 57.53469,
-      "precise": true
-    },
-    {
-      "id": "cheese_prata",
-      "name": "Cheese Prata（早餐）",
-      "name_en": "Cheese Prata, Al Aqr",
-      "category": "food",
-      "lat": 22.9317,
-      "lon": 57.529,
-      "precise": false
-    },
-    {
-      "id": "turath",
-      "name": "Turath Al Mandi（晚餐）",
-      "name_en": "Turath Al Mandi",
-      "category": "food",
-      "lat": 22.934,
-      "lon": 57.535,
-      "precise": false
-    },
-    {
-      "id": "misfat",
-      "name": "Misfat Al Abriyeen",
-      "name_en": "Misfat Al Abriyeen",
-      "category": "sight",
-      "lat": 23.14063,
-      "lon": 57.31141,
-      "precise": true
-    },
-    {
-      "id": "bait_al_arab",
-      "name": "Bait Al Arab（午餐）",
-      "name_en": "Bait Al Arab, Firq",
-      "category": "food",
-      "lat": 22.879,
-      "lon": 57.61,
-      "precise": false
-    },
-    {
-      "id": "mih_hotel",
-      "name": "Muscat International Hotel",
-      "name_en": "Muscat International Hotel, Al Khuwair",
-      "category": "stay",
-      "lat": 23.59444,
-      "lon": 58.43566,
-      "precise": true
-    },
-    {
-      "id": "mandis",
-      "name": "Bait Al Mandi / Mandi's",
-      "name_en": "Bait Al Mandi, Al Maha St",
-      "category": "food",
-      "lat": 23.58434,
-      "lon": 58.42629,
-      "precise": true
-    },
-    {
-      "id": "karak_tea",
-      "name": "Karak Tea（Wadi Kabir）",
-      "name_en": "Karak Tea, Wadi Kabir",
-      "category": "food",
-      "lat": 23.57156,
-      "lon": 58.57046,
-      "precise": true
-    },
-    {
-      "id": "marina",
-      "name": "Marina Bandar Al Rowdha",
-      "name_en": "Marina Bandar Al Rowdha",
-      "category": "boat",
-      "lat": 23.582,
-      "lon": 58.60636,
-      "precise": true
-    },
-    {
-      "id": "bimmah",
-      "name": "Bimmah Sinkhole",
-      "name_en": "Bimmah Sinkhole / Hawiyat Najm Park",
-      "category": "sight",
-      "lat": 23.03584,
-      "lon": 59.07193,
-      "precise": true
-    },
-    {
-      "id": "wadi_shab",
-      "name": "Wadi Shab 渡口 / 停车场",
-      "name_en": "Wadi Shab",
-      "category": "sight",
-      "lat": 22.83971,
-      "lon": 59.24675,
-      "precise": true
-    },
-    {
-      "id": "al_isra",
-      "name": "Al Isra Restaurant（晚餐）",
-      "name_en": "Al Isra Restaurant, Quriyat",
-      "category": "food",
-      "lat": 23.264,
-      "lon": 58.921,
-      "precise": false
-    }
+    { "id": "mct", "name": "马斯喀特国际机场 MCT", "name_en": "Muscat International Airport",
+      "category": "airport", "lat": 23.5995, "lon": 58.2738, "precise": true },
+    { "id": "ruwi", "name": "鲁维大巴站（Ruwi Bus Station）", "name_en": "Ruwi Bus Station",
+      "category": "bus", "lat": 23.59515, "lon": 58.54548, "precise": true },
+    { "id": "nizwa_hotel", "name": "尼兹瓦老城住宿", "name_en": "Nizwa old-town lodging",
+      "category": "stay", "lat": 22.934, "lon": 57.53, "precise": false },
+    { "id": "souq", "name": "尼兹瓦集市 · 山羊市场", "name_en": "Nizwa Souq / goat market",
+      "category": "sight", "lat": 22.9343, "lon": 57.53469, "precise": true },
+    { "id": "cheese_prata", "name": "Cheese Prata（早餐）", "name_en": "Cheese Prata, Al Aqr",
+      "category": "food", "lat": 22.9317, "lon": 57.529, "precise": false },
+    { "id": "turath", "name": "Turath Al Mandi（晚餐）", "name_en": "Turath Al Mandi",
+      "category": "food", "lat": 22.934, "lon": 57.535, "precise": false },
+    { "id": "misfat", "name": "Misfat Al Abriyeen", "name_en": "Misfat Al Abriyeen",
+      "category": "sight", "lat": 23.14063, "lon": 57.31141, "precise": true },
+    { "id": "bait_al_arab", "name": "Bait Al Arab（午餐）", "name_en": "Bait Al Arab, Firq",
+      "category": "food", "lat": 22.879, "lon": 57.61, "precise": false },
+    { "id": "mih_hotel", "name": "Muscat International Hotel", "name_en": "Muscat International Hotel, Al Khuwair",
+      "category": "stay", "lat": 23.59444, "lon": 58.43566, "precise": true },
+    { "id": "muttrah_fort", "name": "马特拉堡垒", "name_en": "Muttrah Fort",
+      "category": "sight", "lat": 23.6205, "lon": 58.56712, "precise": true },
+    { "id": "muttrah_corniche", "name": "马特拉滨海大道 & 老集市", "name_en": "Muttrah Corniche & Souq",
+      "category": "sight", "lat": 23.619, "lon": 58.563, "precise": false },
+    { "id": "fish_house", "name": "Fish House Restaurant（晚餐）", "name_en": "Fish House Restaurant, Ruwi",
+      "category": "food", "lat": 23.60324, "lon": 58.54401, "precise": true },
+    { "id": "marina", "name": "Marina Bandar Al Rowdha", "name_en": "Marina Bandar Al Rowdha",
+      "category": "boat", "lat": 23.582, "lon": 58.60636, "precise": true },
+    { "id": "ocean_basket", "name": "Ocean Basket（午餐）", "name_en": "Ocean Basket (near marina)",
+      "category": "food", "lat": 23.583, "lon": 58.605, "precise": false },
+    { "id": "bandar_jissah", "name": "Bandar Jissah 观景台", "name_en": "Bandar Jissah viewpoint",
+      "category": "sight", "lat": 23.54992, "lon": 58.65164, "precise": true },
+    { "id": "qantab", "name": "Qantab 渔村海滩", "name_en": "Qantab Beach",
+      "category": "sight", "lat": 23.56265, "lon": 58.62943, "precise": true },
+    { "id": "yiti", "name": "Yiti 观景台", "name_en": "Yiti viewpoint",
+      "category": "sight", "lat": 23.5115, "lon": 58.652, "precise": false },
+    { "id": "mehrab", "name": "Mehrab Mandi（晚餐）", "name_en": "Mehrab Mandi, Al Ghubrah South",
+      "category": "food", "lat": 23.582, "lon": 58.402, "precise": false },
+    { "id": "deira_bus", "name": "Al Khanjry 迪拜上车点", "name_en": "Al Khanjry pickup, Deira",
+      "category": "bus", "lat": 25.276, "lon": 55.3469, "precise": false }
   ]
 }

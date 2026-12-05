@@ -1,0 +1,110 @@
+{
+  "goat": {
+    "file": "assets/img/goat.jpg",
+    "file_sm": "assets/img/goat-sm.jpg",
+    "title": "Nizwa goat market (12).jpg",
+    "author": "Andries Oudshoorn",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ANizwa%20goat%20market%20%2812%29.jpg",
+    "desc": "Nizwa goat market"
+  },
+  "souq_nizwa": {
+    "file": "assets/img/souq_nizwa.jpg",
+    "file_sm": "assets/img/souq_nizwa-sm.jpg",
+    "title": "Oman, Nizwa, Souq (Basar).jpg",
+    "author": "Dr. Thomas Liptak",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AOman%2C%20Nizwa%2C%20Souq%20%28Basar%29.jpg",
+    "desc": "Oman: Nizwa: Souq"
+  },
+  "fort_nizwa": {
+    "file": "assets/img/fort_nizwa.jpg",
+    "file_sm": "assets/img/fort_nizwa-sm.jpg",
+    "title": "Oman, Nizwa, Fort Nizwa.jpg",
+    "author": "Dr. Thomas Liptak",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AOman%2C%20Nizwa%2C%20Fort%20Nizwa.jpg",
+    "desc": "Oman: Nizwa Fort"
+  },
+  "misfat": {
+    "file": "assets/img/misfat.jpg",
+    "file_sm": "assets/img/misfat-sm.jpg",
+    "title": "Misfah, Oman.jpg",
+    "author": "Christoph Strässler",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AMisfah%2C%20Oman.jpg",
+    "desc": "Misfah, Oman"
+  },
+  "muttrah_fort": {
+    "file": "assets/img/muttrah_fort.jpg",
+    "file_sm": "assets/img/muttrah_fort-sm.jpg",
+    "title": "Muttrah Fort, Muscat, Oman (4324651138).jpg",
+    "author": "yeowatzup",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AMuttrah%20Fort%2C%20Muscat%2C%20Oman%20%284324651138%29.jpg",
+    "desc": "petsgoplaces.blogspot.com/"
+  },
+  "corniche": {
+    "file": "assets/img/corniche.jpg",
+    "file_sm": "assets/img/corniche-sm.jpg",
+    "title": "Muttrah corniche (3).jpg",
+    "author": "Muiad123",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AMuttrah%20corniche%20%283%29.jpg",
+    "desc": "Muttrah corniche during fiery sunset"
+  },
+  "souq_muttrah": {
+    "file": "assets/img/souq_muttrah.jpg",
+    "file_sm": "assets/img/souq_muttrah-sm.jpg",
+    "title": "Muttrah Souq.jpg",
+    "author": "Shawn Stephens from Houston, TX, United States of America",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AMuttrah%20Souq.jpg",
+    "desc": "Old Muttrah Souk in Muscat, Oman"
+  },
+  "dolphin": {
+    "file": "assets/img/dolphin.jpg",
+    "file_sm": "assets/img/dolphin-sm.jpg",
+    "title": "Dolphins Oman-2.jpg",
+    "author": "Dolphins_Oman.JPG: Philipp Weigell\nderivative work: Donkey shot (talk)",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ADolphins%20Oman-2.jpg",
+    "desc": "Dolphins in the Gulf of Oman"
+  },
+  "bustan": {
+    "file": "assets/img/bustan.jpg",
+    "file_sm": "assets/img/bustan-sm.jpg",
+    "title": "Coast near Muscat with Al Bustan Palace Hotel.jpg",
+    "author": "Christoph Strässler",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ACoast%20near%20Muscat%20with%20Al%20Bustan%20Palace%20Hotel.jpg",
+    "desc": "Coast near Muscat with Al Bustan Palace Hotel"
+  },
+  "jissah": {
+    "file": "assets/img/jissah.jpg",
+    "file_sm": "assets/img/jissah-sm.jpg",
+    "title": "Aerial view of Turtle Beach in Bandar Jissah, Oman (53696857787).jpg",
+    "author": "\"dronepicr\"",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AAerial%20view%20of%20Turtle%20Beach%20in%20Bandar%20Jissah%2C%20Oman%20%2853696857787%29.jpg",
+    "desc": "Strand Küste Oman s. Karte\n\nOman"
+  },
+  "qantab": {
+    "file": "assets/img/qantab.jpg",
+    "file_sm": "assets/img/qantab-sm.jpg",
+    "title": "Qantab and Qantab Beach (31144173757).jpg",
+    "author": "Allan Henderson",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AQantab%20and%20Qantab%20Beach%20%2831144173757%29.jpg",
+    "desc": "Qantab, Oman."
+  },
+  "yiti": {
+    "file": "assets/img/yiti.jpg",
+    "file_sm": "assets/img/yiti-sm.jpg",
+    "title": "Beach-oman-2.jpg",
+    "author": "A1000 (talk) 16:47, 3 January 2019 (UTC)",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ABeach-oman-2.jpg",
+    "desc": "Beach close to Yiti, near Muscat"
+  }
+}

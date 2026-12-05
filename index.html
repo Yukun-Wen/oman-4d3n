@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>阿曼 4 天 3 晚自驾 · 2026 年 12 月 17–20 日</title>
-<meta name="description" content="阿曼 4 天 3 晚自驾行程：尼兹瓦山羊市场、Misfat Al Abriyeen、马斯喀特海豚浮潜、Bimmah 天坑、Wadi Shab。含 OSM 实测绘制的驾车路线地图、逐小时行程、住宿餐饮比价与两人预算。">
+<title>阿曼 4 天 3 晚自驾 · 2026 年 12 月 17–20 日 · 路线 E</title>
+<meta name="description" content="阿曼 4 天 3 晚自驾行程（路线 E）：迪拜 Al Khanjry 大巴到马斯喀特，机场取车去尼兹瓦看周五山羊市场与 Misfat，回马斯喀特在马特拉堡垒看日落，第二天出海看海豚，下午沿东海岸山路到 Bandar Jissah、Qantab、Yiti 观景台。含 OSM 实测绘制的路线地图、逐小时行程、住宿餐饮比价、两人预算与沿途照片。">
 <meta name="theme-color" content="#12100e">
 <link rel="preconnect" href="https://unpkg.com">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -20,7 +20,7 @@
   <div class="hero-grain" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <div class="hero-top">
-      <p class="kicker"><span class="dot"></span> 路线 A · 已定版</p>
+      <p class="kicker"><span class="dot"></span> 路线 E · 最终版</p>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深浅主题">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
         <span id="themeLabel">夜色</span>
@@ -29,21 +29,24 @@
 
     <h1 class="hero-title">
       阿曼 <em>4</em> 天 <em>3</em> 晚自驾
-      <span class="hero-sub">尼兹瓦 → 马斯喀特 · 两人同行</span>
+      <span class="hero-sub">迪拜大巴进 → 尼兹瓦 → 马斯喀特东海岸 · 两人</span>
     </h1>
 
-    <p class="hero-dates">2026 年 12 月 17 – 20 日 · 周四至周日 · 铺装路全程 · 无需四驱</p>
+    <p class="hero-dates">2026 年 12 月 17 – 20 日 · 周四至周日 · 全程铺装路 · 无需四驱</p>
 
     <p class="hero-lead">
-      一张把山路、山羊拍卖、翡翠色峡谷和一张 AED 1,060 的预算表放在一起的行程。
-      所有价格于 <strong>2026-12-05</strong> 按指定日期实查；地图路线由 OpenStreetMap 路网实时计算。
+      山羊拍卖、法拉吉水渠、堡垒上的 "S" 湾落日、阿曼湾海豚，和一条蜿蜒进海的东海岸山路。
+      价格于 <strong>2026-12-05</strong> 按指定日期实查；地图路线由 OpenStreetMap 路网实时计算；
+      照片取自 Wikimedia Commons，逐张署名。
     </p>
 
     <ul class="stat-row" id="statRow"></ul>
 
     <div class="hero-nav">
       <a href="#verdict">结论</a>
+      <a href="#bus">大巴</a>
       <a href="#map">地图</a>
+      <a href="#gallery">沿途画面</a>
       <a href="#plan">逐日行程</a>
       <a href="#stay">住宿</a>
       <a href="#boat">海豚船</a>
@@ -61,26 +64,62 @@
   <div class="wrap">
     <div class="verdict-head">
       <p class="eyebrow">核心结论</p>
-      <h2 class="verdict-h">AED 1,060 <span>覆盖不了全部五项必选体验和合格住宿</span></h2>
-      <p class="verdict-p">
-        激进省钱版的现实总花费约为 <strong>AED 1,500</strong>（两人合计，含 5% 应急金），
-        即每人约 <strong>AED 750</strong>，超出目标约 AED 440。
-        不计应急金的硬性底线约 <strong>AED 1,335</strong>。
-      </p>
+      <h2 class="verdict-h" id="verdictH"></h2>
+      <p class="verdict-p" id="verdictP"></p>
     </div>
     <div class="vcard-grid" id="vcardGrid"></div>
   </div>
 </section>
 
-<!-- ============ 地图 ============ -->
-<section id="map" class="sec sec-map">
+<!-- ============ 长途大巴 ============ -->
+<section id="bus" class="sec sec-alt">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">地图 · 9 个点 · 一条总路线</p>
+      <p class="eyebrow">12/17 06:15 迪拜 Deira 出发</p>
+      <h2>先用 7 小时换掉一张机票</h2>
+      <p class="sec-p" id="busIntro"></p>
+    </div>
+
+    <div class="bus-grid">
+      <div class="bus-col">
+        <div class="map-card">
+          <div id="busMap" class="map map-mini" role="application" aria-label="迪拜到马斯喀特大巴路线"></div>
+          <p class="map-foot" id="busMapNote"></p>
+        </div>
+      </div>
+      <div class="bus-col">
+        <div class="table-wrap">
+          <table class="tbl txt-tbl" id="busTbl"></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 class="mini-h">订票提醒</h3>
+        <ul class="checks" id="busTips"></ul>
+        <h3 class="mini-h">备选</h3>
+        <ul class="notes" id="busAlts"></ul>
+      </div>
+      <div>
+        <h3 class="mini-h">入境阿曼</h3>
+        <div class="callout callout-mute">
+          <p id="busEntry"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 地图 ============ -->
+<section id="map" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">地图 · <span id="poiCount">19</span> 个标注点 · 4 天路线</p>
       <h2>自驾路线与每日停靠点</h2>
       <p class="sec-p">
-        线路几何由 OSRM 在 OpenStreetMap 路网上实时计算（含 Misfat 之字山路与马斯喀特—苏尔沿海公路），
-        坐标取自 OSM 对象。计划距离与实测距离并列显示，方便你核对。
+        线路几何由 OSRM 在 OpenStreetMap 路网上实时计算（含 Misfat 之字山路与马斯喀特东海岸山路），
+        坐标取自 OSM 对象。切换日期看单日路线，打开「名称标注」可以在每个点旁直接看到地名。
       </p>
     </div>
 
@@ -100,8 +139,10 @@
             <button class="cbtn is-on" data-cat="food" type="button">餐饮</button>
             <button class="cbtn is-on" data-cat="boat" type="button">出海</button>
             <button class="cbtn is-on" data-cat="airport" type="button">机场</button>
+            <button class="cbtn is-on" data-cat="bus" type="button">大巴</button>
           </div>
           <div class="ctl-group">
+            <button class="lbtn is-on" id="labelBtn" type="button" aria-pressed="true">名称标注</button>
             <button class="lbtn" id="fitBtn" type="button">全览</button>
             <select id="baseSel" class="base-sel" aria-label="底图">
               <option value="esri">En 街道</option>
@@ -115,6 +156,7 @@
         <ol class="poi-list" id="poiList"></ol>
 
         <div class="legend" id="legend"></div>
+        <p class="label-hint" id="labelHint"></p>
       </div>
 
       <div class="map-col">
@@ -123,7 +165,7 @@
           底图 © <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a> /
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a> ·
           路线几何由 <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> 基于 OSM 路网实时计算（ODbL）·
-          点位坐标取自 OSM
+          点位坐标取自 OSM · 照片 © Wikimedia Commons 各作者
         </p>
       </div>
     </div>
@@ -133,38 +175,50 @@
   </div>
 </section>
 
+<!-- ============ 沿途画面 ============ -->
+<section id="gallery" class="sec sec-alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">沿途画面 · 12 张</p>
+      <h2>会看到什么</h2>
+      <p class="sec-p">
+        照片全部来自 Wikimedia Commons，按行程顺序排列。点任意一张可以在地图上定位。
+        每张图下方标注作者与许可，点击可回到原始页面。
+      </p>
+    </div>
+    <div class="gallery" id="galleryGrid"></div>
+    <p class="foot-note" id="galleryCredit"></p>
+  </div>
+</section>
+
 <!-- ============ 逐日行程 ============ -->
 <section id="plan" class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">逐小时行程 · 路线 A</p>
+      <p class="eyebrow">逐小时行程 · 路线 E</p>
       <h2>四天，每半小时都有交代</h2>
       <p class="sec-p">
-        驾车距离和时间是 Google Maps 实测（2026-12-05 查询，不含停留）。费用为两人合计的 AED；
-        带“约”的是估算。住宿和租车费用见下方住宿与预算两节，此处不重复计入。
+        驾车距离和时间大多来自 Google Maps 实测（2026-12-05 查询，不含停留）；带“约”或“估算”的是估算。
+        费用为两人合计的 AED。住宿和租车费用见住宿与预算两节，此处不重复计入。
       </p>
     </div>
     <div class="day-tabs" id="dayTabs"></div>
     <div id="dayPanel" class="day-panel"></div>
-
-    <div class="callout" id="a2callout">
-      <strong>如果只订到 10:00–13:00 的船（路线 A2）</strong>
-      <p>13:15 离开码头，约 15:05 到 Wadi Shab，只走到第一组水池，16:45 前返回渡口，放弃洞穴。Bimmah 改到约 17:20 日落时分看，坑内光线已暗。</p>
-    </div>
+    <ul class="notes" id="routeNotes"></ul>
   </div>
 </section>
 
-<!-- ============ 路线比较 ============ -->
+<!-- ============ 方案比较 ============ -->
 <section id="compare" class="sec sec-alt">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">方案比较</p>
-      <h2>为什么是路线 A</h2>
+      <h2>为什么是路线 E</h2>
+      <p class="sec-p">最终版是路线 E：从迪拜坐大巴入境，在马斯喀特机场取车，先去尼兹瓦，再回马斯喀特。比较过的方案如下。</p>
     </div>
     <div class="table-wrap">
-      <table class="tbl txt-tbl" id="routeTbl"></table>
+      <table class="tbl compact-tbl" id="routeTbl"></table>
     </div>
-    <ul class="notes" id="routeNotes"></ul>
   </div>
 </section>
 
@@ -173,7 +227,7 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">住宿 · Booking.com 指定日期实价</p>
-      <h2>三晚，两个价位区间</h2>
+      <h2>三晚，只换一次酒店</h2>
       <p class="sec-p" id="hotelNote"></p>
     </div>
     <div id="hotelBlocks"></div>
@@ -185,8 +239,8 @@
 <section id="food" class="sec sec-alt">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">餐饮 · 两人全程约 AED 210（激进版）</p>
-      <h2>点一份大份的量，两人分食</h2>
+      <p class="eyebrow">餐饮 · 两人全程 <span id="foodTotal"></span></p>
+      <h2>Mandi、Shuwa 和南印度海鲜</h2>
     </div>
     <div class="table-wrap">
       <table class="tbl food-tbl" id="foodTbl"></table>
@@ -199,30 +253,27 @@
 <section id="boat" class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">海豚观赏 + 浮潜 · 六家比价</p>
-      <h2>这一天，整趟旅程都押在 08:00 上</h2>
-      <p class="sec-p">
-        大多数拼团船 09:45–10:00 出发、约 13:00 回港。这样 Wadi Shab 只剩约 2 小时，到不了洞穴。
-        路线 A 需要 08:00 的船——目前只有 Ahlan Arabia 广告了这个时段。
-      </p>
+      <p class="eyebrow">海豚船 · 四家比价</p>
+      <h2>只看出海，不下水</h2>
+      <p class="sec-p" id="boatIntro"></p>
     </div>
     <div class="table-wrap">
       <table class="tbl boat-tbl" id="boatTbl"></table>
     </div>
     <div class="two-col">
       <div>
-        <h3 class="mini-h">必问四件事</h3>
+        <h3 class="mini-h">必问三件事</h3>
         <ul class="checks" id="mustAsk"></ul>
+        <p class="foot-note" id="boatNote"></p>
       </div>
       <div>
-        <h3 class="mini-h">可直接发送的 WhatsApp 询价（英文）</h3>
+        <h3 class="mini-h">可直接发送的 WhatsApp 消息</h3>
         <div class="wa-box">
           <pre id="waText"></pre>
           <button class="copy-btn" id="copyWa" type="button">复制</button>
         </div>
       </div>
     </div>
-    <ul class="notes" id="boatNotes"></ul>
   </div>
 </section>
 
@@ -250,23 +301,22 @@
 <section id="budget" class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">两名成人详细预算</p>
-      <h2>差 AED 440，差在三项刚性成本</h2>
-      <p class="sec-p">汇率按 1 OMR = 9.551 AED，1 USD = 3.6725 AED。切换查看激进版与舒适版。</p>
+      <p class="eyebrow">两名成人详细预算 · 路线 E</p>
+      <h2>阿曼境内 AED 1,354，全程约 AED 1,700</h2>
+      <p class="sec-p">汇率按 1 OMR = 9.551 AED、1 USD = 3.6725 AED 换算。</p>
     </div>
 
-    <div class="bud-mode">
-      <div class="seg" role="group" aria-label="预算档位">
-        <button class="seg-btn is-on" data-mode="lean" type="button">激进版</button>
-        <button class="seg-btn" data-mode="comf" type="button">舒适版</button>
-      </div>
-      <div class="bud-summary" id="budSummary"></div>
-    </div>
-
+    <div class="bud-summary bud-summary-lg" id="budSummary"></div>
     <div class="bud-bars" id="budBars"></div>
 
+    <h3 class="mini-h">阿曼境内</h3>
     <div class="table-wrap">
       <table class="tbl bud-tbl" id="budTbl"></table>
+    </div>
+
+    <h3 class="mini-h">进出阿曼的固定开销</h3>
+    <div class="table-wrap">
+      <table class="tbl bud-tbl bud-extra" id="budExtraTbl"></table>
     </div>
 
     <ul class="notes" id="budNotes"></ul>
@@ -290,7 +340,7 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">预订优先级</p>
-      <h2>今天先发那条 WhatsApp</h2>
+      <h2>今天先订那张大巴票</h2>
       <p class="sec-p" id="bookingPriority"></p>
     </div>
 
@@ -305,17 +355,20 @@
     <div class="table-wrap">
       <table class="tbl dl-tbl" id="dlTbl"></table>
     </div>
-    <p class="warn" id="dlWarn"></p>
   </div>
 </section>
 
-<!-- ============ 局限与来源 ============ -->
+<!-- ============ 未解决事项 / 局限 ============ -->
 <section id="notes" class="sec sec-alt">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">未解决信息、局限与假设</p>
       <h2>哪些是查实的，哪些只是估算</h2>
       <p class="sec-p" id="mustConfirm"></p>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:clamp(24px,3vw,36px)">
+      <table class="tbl open-tbl" id="openTbl"></table>
     </div>
 
     <div class="two-col">
@@ -344,11 +397,11 @@
 <footer class="foot">
   <div class="wrap foot-inner">
     <div>
-      <p class="foot-t">阿曼 4 天 3 晚自驾 · 2026 年 12 月 17–20 日</p>
-      <p class="foot-p">行程编制于 2026-12-05。价格与库存会变动，出行前请复核。</p>
+      <p class="foot-t">阿曼 4 天 3 晚自驾 · 路线 E · 2026 年 12 月 17–20 日</p>
+      <p class="foot-p">行程定稿于 2026-12-05。价格与库存会变动，出行前请复核。</p>
     </div>
     <div class="foot-meta">
-      <p>地图数据 OpenStreetMap 贡献者（ODbL）· 路由 OSRM</p>
+      <p>地图数据 © OpenStreetMap 贡献者（ODbL）· 路由 OSRM · 照片 © Wikimedia Commons 各作者</p>
       <p><a href="#top">回到顶部 ↑</a></p>
     </div>
   </div>
