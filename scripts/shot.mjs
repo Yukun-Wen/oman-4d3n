@@ -90,6 +90,7 @@ async function main() {
   await S("Runtime.enable");
   await S("Log.enable");
   await S("Network.enable");
+  if (flag("noCache")) await S("Network.setCacheDisabled", { cacheDisabled: true });
   await S("Emulation.setDeviceMetricsOverride", {
     width: W, height: H, deviceScaleFactor: 1, mobile: false,
   });
