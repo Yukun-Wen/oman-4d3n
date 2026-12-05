@@ -708,11 +708,13 @@
         </ul>
       </div>`).join("");
 
+    /* The <label> wraps the input, so the browser already forwards a click on
+       anywhere in the row to the checkbox. Listen for `change` only — a manual
+       toggle here as well would cancel the native one out. */
     $$("#checkBlocks input[type=checkbox]").forEach((cb) => {
       const label = cb.closest(".ck");
       if (cb.checked) label.classList.add("is-done");
-      label.addEventListener("click", (ev) => {
-        if (ev.target !== cb) cb.checked = !cb.checked;
+      cb.addEventListener("change", () => {
         label.classList.toggle("is-done", cb.checked);
         ckState[cb.dataset.ck] = cb.checked;
         saveCk();

@@ -641,7 +641,8 @@ img,svg{max-width:100%}
   cursor:pointer;transition:.15s;box-shadow:var(--shadow);
 }
 .ck:hover{border-color:var(--line-2);background:var(--paper-2)}
-.ck input{position:absolute;opacity:0;width:0;height:0}
+.ck:focus-within{outline:2px solid var(--c-d3);outline-offset:2px}
+.ck input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
 .ck-box{
   width:19px;height:19px;border-radius:5px;border:1.5px solid var(--line-2);flex:none;
   margin-top:2px;display:grid;place-items:center;transition:.16s;

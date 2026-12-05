@@ -5,7 +5,7 @@
  *        [--width 1440] [--height 1000] [--full] [--wait 3500]
  *        [--selector "#map"] [--eval "js expr"] [--dark]
  */
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync } from "node:fs";
 
 const args = process.argv.slice(2);
 const opt = (name, def = null) => {
@@ -23,6 +23,7 @@ const W = Number(opt("width", 1440));
 const H = Number(opt("height", 1000));
 const WAIT = Number(opt("wait", 3500));
 const SEL = opt("selector", null);
+const EVAL_FILE = opt("evalFile", null);
 const EVAL = opt("eval", null);
 const FULL = flag("full");
 const DARK = flag("dark");
@@ -110,8 +111,15 @@ async function main() {
     });
     await sleep(1800);
   }
-  if (EVAL) {
-    await S("Runtime.evaluate", { expression: EVAL, awaitPromise: true, returnByValue: true });
+  const expr = EVAL_FILE ? readFileSync(EVAL_FILE, "utf8").trim() : EVAL;
+  if (expr && expr !== true) {
+    const res = await S("Runtime.evaluate", {
+      expression: expr, awaitPromise: true, returnByValue: true,
+    });
+    if (res.exceptionDetails) {
+      consoleErrors.push("EVAL THREW: " + (res.exceptionDetails.exception?.description
+        || res.exceptionDetails.text || "").slice(0, 400));
+    }
     await sleep(1500);
   }
 
