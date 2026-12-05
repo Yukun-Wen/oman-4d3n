@@ -1,0 +1,172 @@
+{
+  "mct": {
+    "id": "mct",
+    "name": "马斯喀特国际机场 MCT",
+    "q": "Muscat International Airport, Oman",
+    "lat": 23.5994728,
+    "lon": 58.2738006,
+    "display_name": "مطار مسقط الدولي, شارع المعارض, مجمع 309, مرتفعات المطار, ولاية السيب, محافظة مسقط, 135, عمان",
+    "ok": true,
+    "source": "nominatim"
+  },
+  "nizwa": {
+    "id": "nizwa",
+    "name": "尼兹瓦（城区）",
+    "q": "Nizwa, Oman",
+    "lat": 22.9323884,
+    "lon": 57.5311,
+    "display_name": "ولاية نزوى, محافظة الداخلية, 611, عمان",
+    "ok": true,
+    "source": "nominatim"
+  },
+  "nizwa_souq": {
+    "id": "nizwa_souq",
+    "name": "尼兹瓦集市 / 山羊市场",
+    "q": "Nizwa Souq, Nizwa, Oman",
+    "lat": 22.9342999,
+    "lon": 57.5346866,
+    "display_name": "Nizwa Souq_2, طريق ازكي - نزوى - بهلاء, نزوى, الجناة, كابية, ولاية نزوى, محافظة الداخلية, 611, عمان",
+    "ok": true,
+    "source": "nominatim"
+  },
+  "nizwa_fort": {
+    "id": "nizwa_fort",
+    "name": "尼兹瓦堡",
+    "q": "Nizwa Fort, Oman",
+    "lat": 22.9331503,
+    "lon": 57.5300447,
+    "display_name": "Nizwa Fort, Al Thaqafa Road, نزوى, الجناة, كابية, ولاية نزوى, محافظة الداخلية, 611, عمان",
+    "ok": true,
+    "source": "nominatim"
+  },
+  "misfat": {
+    "id": "misfat",
+    "name": "Misfat Al Abriyeen 山村",
+    "q": "Misfat Al Abriyeen, Oman",
+    "lat": 23.1406265,
+    "lon": 57.3114055,
+    "display_name": "مسفاة العبريين, ولاية الحمراء, محافظة الداخلية, عمان",
+    "ok": true,
+    "source": "nominatim"
+  },
+  "firq": {
+    "id": "firq",
+    "name": "Firq（Bait Al Arab 午餐）",
+    "q": "Firq, Oman",
+    "lat": 23.0499649,
+    "lon": 58.9283392,
+    "display_name": "فرق السعدييان, ولاية قريات, محافظة مسقط, عمان",
+    "ok": true,
+    "source": "nominatim"
+  },
+  "alkhuwair": {
+    "id": "alkhuwair",
+    "name": "马斯喀特 Al Khuwair",
+    "q": "Al Khuwair, Muscat, Oman",
+    "lat": 23.5862946,
+    "lon": 58.4297409,
+    "display_name": "الخوير, ولاية بوشر, محافظة مسقط, عمان",
+    "ok": true,
+    "source": "nominatim"
+  },
+  "azaiba": {
+    "id": "azaiba",
+    "name": "Al Azaiba（Elizabeth 海边）",
+    "q": "Al Azaiba, Muscat, Oman",
+    "lat": 23.5904729,
+    "lon": 58.3760227,
+    "display_name": "Al Azaiba, شارع السلطان قابوس, العذيبة الشمالية, ولاية بوشر, محافظة مسقط, 130, عمان",
+    "ok": true,
+    "source": "nominatim"
+  },
+  "qurum": {
+    "id": "qurum",
+    "name": "Qurum 海边",
+    "q": "Qurum, Muscat, Oman",
+    "lat": 23.6090515,
+    "lon": 58.4963973,
+    "display_name": "القرم, ولاية بوشر, محافظة مسقط, عمان",
+    "ok": true,
+    "source": "nominatim"
+  },
+  "marina": {
+    "id": "marina",
+    "name": "Marina Bandar Al Rowdha 码头",
+    "q": "Bandar Al Rowdha, Muscat, Oman",
+    "lat": 23.5853,
+    "lon": 58.6167,
+    "display_name": "",
+    "ok": true,
+    "source": "fallback"
+  },
+  "bimmah": {
+    "id": "bimmah",
+    "name": "Bimmah Sinkhole 天坑",
+    "q": "Bimmah Sinkhole, Oman",
+    "lat": null,
+    "lon": null,
+    "display_name": "",
+    "ok": false,
+    "source": ""
+  },
+  "wadi_shab": {
+    "id": "wadi_shab",
+    "name": "Wadi Shab 停车场",
+    "q": "Wadi Shab, Oman",
+    "lat": 22.8177975,
+    "lon": 59.1821394,
+    "display_name": "وادي الشاب, ولاية قريات, ولاية جعلان بني بو علي, محافظة مسقط, عمان",
+    "ok": true,
+    "source": "nominatim"
+  },
+  "tiwi": {
+    "id": "tiwi",
+    "name": "Tiwi 村",
+    "q": "Tiwi, Oman",
+    "lat": 22.8271981,
+    "lon": 59.2581768,
+    "display_name": "Tiwi, ولاية جعلان بني بو علي, محافظة جنوب الشرقية, عمان",
+    "ok": true,
+    "source": "nominatim"
+  },
+  "quriyat": {
+    "id": "quriyat",
+    "name": "Quriyat 库赖亚特",
+    "q": "Quriyat, Oman",
+    "lat": 23.2650161,
+    "lon": 58.9186547,
+    "display_name": "ولاية قريات, محافظة مسقط, عمان",
+    "ok": true,
+    "source": "nominatim"
+  },
+  "wadi_kabir": {
+    "id": "wadi_kabir",
+    "name": "Wadi Kabir（Karak Tea 早餐）",
+    "q": "Wadi Kabir, Muscat, Oman",
+    "lat": 23.5706202,
+    "lon": 58.5707765,
+    "display_name": "الوادي الكبير, ولاية مطرح, محافظة مسقط, 117, عمان",
+    "ok": true,
+    "source": "nominatim"
+  },
+  "al_bustan": {
+    "id": "al_bustan",
+    "name": "Al Bustan 一带海岸",
+    "q": "Al Bustan Palace, Muscat, Oman",
+    "lat": 23.5679286,
+    "lon": 58.6153255,
+    "display_name": "فندق قصر البستان, دوار البستان, البستان, ولاية مسقط, محافظة مسقط, 940, عمان",
+    "ok": true,
+    "source": "nominatim"
+  },
+  "sur": {
+    "id": "sur",
+    "name": "Sur（参考）",
+    "q": "Sur, Oman",
+    "lat": 22.5693088,
+    "lon": 59.5295518,
+    "display_name": "صور, ولاية جعلان بني بو علي, محافظة جنوب الشرقية, 411, عمان",
+    "ok": true,
+    "source": "nominatim"
+  }
+}
