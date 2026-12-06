@@ -169,5 +169,50 @@
     "license": "CC BY 2.0",
     "page": "https://commons.wikimedia.org/wiki/File%3AMuttrah%20fish%20market%20%285326377617%29.jpg",
     "desc": "Muttrah, Oman."
+  },
+  "nizwa_pottery": {
+    "file": "assets/img/nizwa_pottery.jpg",
+    "file_sm": "assets/img/nizwa_pottery-sm.jpg",
+    "title": "Earthenware of Nizwa Souq I.jpg",
+    "author": "Taha Al-Hayali",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AEarthenware%20of%20Nizwa%20Souq%20I.jpg",
+    "desc": "Nizwa Souq's earthenware is a testament to traditional pottery, boasting intricate patterns that reflect cultural significance and generations of craftsmanship. These pieces encapsulate Nizwa's artist"
+  },
+  "nizwa_night": {
+    "file": "assets/img/nizwa_night.jpg",
+    "file_sm": "assets/img/nizwa_night-sm.jpg",
+    "title": "Nizwa by night 01.jpg",
+    "author": "Davide Mauro",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ANizwa%20by%20night%2001.jpg",
+    "desc": "Nizwa by night"
+  },
+  "muttrah_port": {
+    "file": "assets/img/muttrah_port.jpg",
+    "file_sm": "assets/img/muttrah_port-sm.jpg",
+    "title": "Puerto de Mutrah, Omán, 2024-08-14, DD 04.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3APuerto%20de%20Mutrah%2C%20Om%C3%A1n%2C%202024-08-14%2C%20DD%2004.jpg",
+    "desc": "Port of Muttrah, Oman"
+  },
+  "nizwa_fort": {
+    "file": "assets/img/nizwa_fort.jpg",
+    "file_sm": "assets/img/nizwa_fort-sm.jpg",
+    "title": "Nizwa Fort, Oman 2024 15.jpg",
+    "author": "dconvertini",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ANizwa%20Fort%2C%20Oman%202024%2015.jpg",
+    "desc": "Nizwa Fort, Oman"
+  },
+  "nizwa_city": {
+    "file": "assets/img/nizwa_city.jpg",
+    "file_sm": "assets/img/nizwa_city-sm.jpg",
+    "title": "Nizwa Fort, Oman 2024 3.jpg",
+    "author": "dconvertini",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ANizwa%20Fort%2C%20Oman%202024%203.jpg",
+    "desc": "Nizwa Fort, Oman"
   }
 }

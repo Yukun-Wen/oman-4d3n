@@ -20,10 +20,10 @@ OUT = os.path.join(ROOT, "assets", "routes.js")
 POIS_JSON = os.path.join(ROOT, "data", "pois.json")
 
 PLANS = {
-    # 去尼兹瓦（路线 E）
+    # 去尼兹瓦（路线 E）—— Misfat 已从行程中移除
     "nizwa": {
         "d1": ["mct", "nizwa_hotel"],
-        "d2": ["nizwa_hotel", "misfat", "bait_al_arab", "mih_hotel", "muttrah_fort",
+        "d2": ["nizwa_hotel", "bait_al_arab", "mih_hotel", "muttrah_fort",
                "fish_house", "mih_hotel"],
         "d3": ["mih_hotel", "marina", "bandar_jissah", "qantab", "yiti", "mehrab", "mih_hotel"],
         "d4": ["mih_hotel", "mct"],
@@ -46,8 +46,8 @@ EXTRA = {"bus": ["deira_bus", "ruwi"]}
 PLAN = {
     "nizwa": {
         ("d1", 0): (150, 105),
-        ("d2", 0): (57, 55), ("d2", 1): (61, 55), ("d2", 2): (161, 94),
-        ("d2", 3): (20, 20), ("d2", 4): (5, 10), ("d2", 5): (18, 20),
+        ("d2", 0): (18, 16), ("d2", 1): (161, 94),
+        ("d2", 2): (20, 20), ("d2", 3): (5, 10), ("d2", 4): (18, 20),
         ("d3", 0): (26, 25), ("d3", 1): (8, 15), ("d3", 2): (5, 10),
         ("d3", 3): (10, 15), ("d3", 4): (45, 45), ("d3", 5): (4, 7),
         ("d4", 0): (19, 18),
@@ -63,7 +63,7 @@ PLAN = {
     },
 }
 
-PLAN_TOTALS = {"nizwa": (600, "约 600 km（燃油段按 630 km）"), "muscat": (210, "约 210 km")}
+PLAN_TOTALS = {"nizwa": (600, "约 600 km（已去掉 Misfat，实际少约 90 km）"), "muscat": (210, "约 210 km")}
 
 
 def load_pois():

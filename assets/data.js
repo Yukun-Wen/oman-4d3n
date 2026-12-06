@@ -21,14 +21,14 @@ window.DATA = {
         key: "nizwa",
         label: "去尼兹瓦",
         routeTag: "路线 E",
-        headline: "山羊市场 + 山村水渠 + 堡垒日落",
+        headline: "山羊市场 + 老城集市 + 堡垒日落",
         points: [
-          "12/18 清晨拍周五山羊拍卖，上午走 Misfat Al Abriyeen 的泥砖村与法拉吉水渠",
+          "12/18 清晨拍周五山羊拍卖，上午在尼兹瓦老城的集市和堡垒外墙逛（不再往山里跑）",
           "12/18 傍晚在马特拉堡垒看 S 湾落日，12/19 上午出海看海豚",
-          "比不去尼兹瓦多跑约 330 公里，且 12/17 一整天在路上（大巴 7 小时 + 自驾 2 小时）",
+          "只多约 240 公里自驾，12/17 一整天在路上（大巴 7 小时 + 自驾 2 小时）",
         ],
-        facts: [["自驾", "566 km"], ["阿曼境内", "AED 1,354"], ["全程", "AED 1,700"], ["换酒店", "1 次"]],
-        best: "想把「阿曼」看全一点、不介意长途的人",
+        facts: [["自驾", "466 km"], ["阿曼境内", "AED 1,332"], ["全程", "AED 1,677"], ["换酒店", "1 次"]],
+        best: "想看看内陆老城和山羊市场、不介意 12/17 长途的人",
       },
       {
         key: "muscat",
@@ -44,7 +44,7 @@ window.DATA = {
         best: "不想长时间开车、更想看海和渔村的人",
       },
     ],
-    note: "两套方案的差额主要在住宿与里程：不去尼兹瓦省约 AED 98（阿曼境内），但少了山羊市场与山村这两个「只有内陆才有」的画面。",
+    note: "两套方案的差额主要在住宿与里程：不去尼兹瓦省约 AED 75（阿曼境内），也少了 12/17 一整天在路上；但去尼兹瓦才有山羊市场和老城集市这两个「只有内陆才有」的画面。",
   },
 
   /* ---------- 大巴（两套方案完全一致） ---------- */
@@ -89,7 +89,11 @@ window.DATA = {
     goat: { file: "assets/img/goat.jpg", sm: "assets/img/goat-sm.jpg", author: "Andries Oudshoorn", license: "CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Nizwa_goat_market_(12).jpg" },
     souq_nizwa: { file: "assets/img/souq_nizwa.jpg", sm: "assets/img/souq_nizwa-sm.jpg", author: "Dr. Thomas Liptak", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Oman,_Nizwa,_Souq_(Basar).jpg" },
     fort_nizwa: { file: "assets/img/fort_nizwa.jpg", sm: "assets/img/fort_nizwa-sm.jpg", author: "Dr. Thomas Liptak", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Oman,_Nizwa,_Fort_Nizwa.jpg" },
-    misfat: { file: "assets/img/misfat.jpg", sm: "assets/img/misfat-sm.jpg", author: "Christoph Strässler", license: "CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Misfah,_Oman.jpg" },
+    nizwa_fort: { file: "assets/img/nizwa_fort.jpg", sm: "assets/img/nizwa_fort-sm.jpg", author: "dconvertini", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Nizwa_Fort,_Oman_2024_15.jpg" },
+    nizwa_city: { file: "assets/img/nizwa_city.jpg", sm: "assets/img/nizwa_city-sm.jpg", author: "dconvertini", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Nizwa_Fort,_Oman_2024_3.jpg" },
+    nizwa_pottery: { file: "assets/img/nizwa_pottery.jpg", sm: "assets/img/nizwa_pottery-sm.jpg", author: "Taha Al-Hayali", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Earthenware_of_Nizwa_Souq_I.jpg" },
+    nizwa_night: { file: "assets/img/nizwa_night.jpg", sm: "assets/img/nizwa_night-sm.jpg", author: "Davide Mauro", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Nizwa_by_night_01.jpg" },
+    muttrah_port: { file: "assets/img/muttrah_port.jpg", sm: "assets/img/muttrah_port-sm.jpg", author: "Diego Delso", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Puerto_de_Mutrah,_Om%C3%A1n,_2024-08-14,_DD_04.jpg" },
     /* 不去尼兹瓦方案 */
     al_alam: { file: "assets/img/al_alam.jpg", sm: "assets/img/al_alam-sm.jpg", author: "Diego Delso", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Palacio_de_Al_Alam,_Mascate,_Om%C3%A1n,_2024-08-14,_DD_30.jpg" },
     fish_market: { file: "assets/img/fish_market.jpg", sm: "assets/img/fish_market-sm.jpg", author: "JK Werner", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Muttrah_fish_market_(5326377617).jpg" },
