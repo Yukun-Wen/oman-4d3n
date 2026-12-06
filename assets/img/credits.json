@@ -106,5 +106,68 @@
     "license": "CC0",
     "page": "https://commons.wikimedia.org/wiki/File%3ABeach-oman-2.jpg",
     "desc": "Beach close to Yiti, near Muscat"
+  },
+  "al_alam": {
+    "file": "assets/img/al_alam.jpg",
+    "file_sm": "assets/img/al_alam-sm.jpg",
+    "title": "Palacio de Al Alam, Mascate, Omán, 2024-08-14, DD 30.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3APalacio%20de%20Al%20Alam%2C%20Mascate%2C%20Om%C3%A1n%2C%202024-08-14%2C%20DD%2030.jpg",
+    "desc": "Al Alam Palace, Muscat, Oman"
+  },
+  "sidab": {
+    "file": "assets/img/sidab.jpg",
+    "file_sm": "assets/img/sidab-sm.jpg",
+    "title": "Marina Bandar al Rowdha, Sidab.jpg",
+    "author": "Karananand2",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AMarina%20Bandar%20al%20Rowdha%2C%20Sidab.jpg",
+    "desc": "Waterfront view in Muscat, Oman"
+  },
+  "khayran": {
+    "file": "assets/img/khayran.jpg",
+    "file_sm": "assets/img/khayran-sm.jpg",
+    "title": "Bandar Khayran, Muscat, Sultanate of Oman.jpg",
+    "author": "Erfan.arafat",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ABandar%20Khayran%2C%20Muscat%2C%20Sultanate%20of%20Oman.jpg",
+    "desc": "pristine beaches of Bandar Khayran, only accessible by boats of hiking"
+  },
+  "qurum": {
+    "file": "assets/img/qurum.jpg",
+    "file_sm": "assets/img/qurum-sm.jpg",
+    "title": "Qurum Beach in Muscat 2019-11-30.jpg",
+    "author": "Alexey Komarov",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AQurum%20Beach%20in%20Muscat%202019-11-30.jpg",
+    "desc": "Qurum Beach in Muscat, Oman"
+  },
+  "tower": {
+    "file": "assets/img/tower.jpg",
+    "file_sm": "assets/img/tower-sm.jpg",
+    "title": "Torre de vigilancia de Riyam, Mascate, Omán, 2024-08-14, DD 58.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ATorre%20de%20vigilancia%20de%20Riyam%2C%20Mascate%2C%20Om%C3%A1n%2C%202024-08-14%2C%20DD%2058.jpg",
+    "desc": "Riyam Watchtower, Muscat, Oman"
+  },
+  "bio": {
+    "file": "assets/img/bio.jpg",
+    "file_sm": "assets/img/bio-sm.jpg",
+    "title": "Sea sparkle at Kamakura Yuigahama Beach, Japan on March 2017.jpg",
+    "author": "Doricono",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ASea%20sparkle%20at%20Kamakura%20Yuigahama%20Beach%2C%20Japan%20on%20March%202017.jpg",
+    "desc": "Sea sparkle (noctiluca scintillans) at Yuigahama Beach in Kamakura, Japan on May 5, 2017."
+  },
+  "fish_market": {
+    "file": "assets/img/fish_market.jpg",
+    "file_sm": "assets/img/fish_market-sm.jpg",
+    "title": "Muttrah fish market (5326377617).jpg",
+    "author": "JK Werner from London, England",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AMuttrah%20fish%20market%20%285326377617%29.jpg",
+    "desc": "Muttrah, Oman."
   }
 }

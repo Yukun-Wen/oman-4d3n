@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>阿曼 4 天 3 晚自驾 · 2026 年 12 月 17–20 日 · 路线 E</title>
-<meta name="description" content="阿曼 4 天 3 晚自驾行程（路线 E）：迪拜 Al Khanjry 大巴到马斯喀特，机场取车去尼兹瓦看周五山羊市场与 Misfat，回马斯喀特在马特拉堡垒看日落，第二天出海看海豚，下午沿东海岸山路到 Bandar Jissah、Qantab、Yiti 观景台。含 OSM 实测绘制的路线地图、逐小时行程、住宿餐饮比价、两人预算与沿途照片。">
+<title>阿曼 4 天 3 晚自驾 · 2026 年 12 月 17–20 日 · 两套方案</title>
+<meta name="description" content="阿曼 4 天 3 晚自驾行程，两套方案可选：去尼兹瓦（周五山羊市场 + Misfat 山村 + 马特拉堡垒日落）或不去尼兹瓦（马斯喀特渔村、海豚船、东海岸山路、蓝眼泪）。含 OSM 实算路线地图、逐小时行程、住宿餐饮比价、两人预算与沿途照片。">
 <meta name="theme-color" content="#12100e">
 <link rel="preconnect" href="https://unpkg.com">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -13,14 +13,14 @@
 </head>
 <body>
 
-<a class="skip" href="#map">跳到地图</a>
+<a class="skip" href="#choose">跳到方案选择</a>
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
   <div class="hero-grain" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <div class="hero-top">
-      <p class="kicker"><span class="dot"></span> 路线 E · 最终版</p>
+      <p class="kicker"><span class="dot"></span> <span id="kickerPlan">路线 E · 最终版</span></p>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深浅主题">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
         <span id="themeLabel">夜色</span>
@@ -29,29 +29,30 @@
 
     <h1 class="hero-title">
       阿曼 <em>4</em> 天 <em>3</em> 晚自驾
-      <span class="hero-sub">迪拜大巴进 → 尼兹瓦 → 马斯喀特东海岸 · 两人</span>
+      <span class="hero-sub" id="heroSub">迪拜大巴进 → 尼兹瓦 → 马斯喀特东海岸 · 两人</span>
     </h1>
 
     <p class="hero-dates">2026 年 12 月 17 – 20 日 · 周四至周日 · 全程铺装路 · 无需四驱</p>
 
-    <p class="hero-lead">
-      山羊拍卖、法拉吉水渠、堡垒上的 "S" 湾落日、阿曼湾海豚，和一条蜿蜒进海的东海岸山路。
-      价格于 <strong>2026-12-05</strong> 按指定日期实查；地图路线由 OpenStreetMap 路网实时计算；
-      照片取自 Wikimedia Commons，逐张署名。
-    </p>
+    <!-- 首页方案切换 -->
+    <div class="plan-switch" id="planSwitch" role="group" aria-label="选择方案"></div>
+
+    <p class="hero-lead" id="heroLead"></p>
 
     <ul class="stat-row" id="statRow"></ul>
 
     <div class="hero-nav">
+      <a href="#choose">选方案</a>
       <a href="#verdict">结论</a>
       <a href="#bus">大巴</a>
       <a href="#map">地图</a>
-      <a href="#gallery">沿途画面</a>
-      <a href="#plan">逐日行程</a>
+      <a href="#days">逐日</a>
+      <a href="#gallery" id="navGallery">沿途画面</a>
       <a href="#stay">住宿</a>
+      <a href="#food">餐饮</a>
       <a href="#boat">海豚船</a>
       <a href="#budget">预算</a>
-      <a href="#photo">摄影</a>
+      <a href="#photo">景点与拍照</a>
       <a href="#book">预订清单</a>
     </div>
   </div>
@@ -59,8 +60,21 @@
 
 <main>
 
+<!-- ============ 选方案 ============ -->
+<section id="choose" class="sec sec-choose">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">两套方案 · 点击切换</p>
+      <h2 id="chooseTitle"></h2>
+      <p class="sec-p" id="chooseLead"></p>
+    </div>
+    <div class="choice-grid" id="choiceGrid"></div>
+    <p class="choice-note" id="chooseNote"></p>
+  </div>
+</section>
+
 <!-- ============ 结论 ============ -->
-<section id="verdict" class="sec">
+<section id="verdict" class="sec sec-alt">
   <div class="wrap">
     <div class="verdict-head">
       <p class="eyebrow">核心结论</p>
@@ -72,10 +86,10 @@
 </section>
 
 <!-- ============ 长途大巴 ============ -->
-<section id="bus" class="sec sec-alt">
+<section id="bus" class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">12/17 06:15 迪拜 Deira 出发</p>
+      <p class="eyebrow">12/17 06:15 迪拜 Deira 出发 · 两套方案相同</p>
       <h2>先用 7 小时换掉一张机票</h2>
       <p class="sec-p" id="busIntro"></p>
     </div>
@@ -103,23 +117,21 @@
       </div>
       <div>
         <h3 class="mini-h">入境阿曼</h3>
-        <div class="callout callout-mute">
-          <p id="busEntry"></p>
-        </div>
+        <div class="callout callout-mute"><p id="busEntry"></p></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============ 地图 ============ -->
-<section id="map" class="sec">
+<section id="map" class="sec sec-alt">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">地图 · <span id="poiCount">19</span> 个标注点 · 4 天路线</p>
+      <p class="eyebrow">地图 · <span id="poiCount">18</span> 个标注点 · 4 天路线</p>
       <h2>自驾路线与每日停靠点</h2>
       <p class="sec-p">
-        线路几何由 OSRM 在 OpenStreetMap 路网上实时计算（含 Misfat 之字山路与马斯喀特东海岸山路），
-        坐标取自 OSM 对象。切换日期看单日路线，打开「名称标注」可以在每个点旁直接看到地名。
+        线路几何由 OSRM 在 OpenStreetMap 路网上实时计算，坐标取自 OSM 对象。
+        切换日期看单日路线；「名称标注」在放大到街道级（或选中某一天）后出现，避免在地域级视图里挤成一团。
       </p>
     </div>
 
@@ -154,7 +166,6 @@
         </div>
 
         <ol class="poi-list" id="poiList"></ol>
-
         <div class="legend" id="legend"></div>
         <p class="label-hint" id="labelHint"></p>
       </div>
@@ -175,11 +186,28 @@
   </div>
 </section>
 
+<!-- ============ 逐日概览 ============ -->
+<section id="days" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">四天怎么过</p>
+      <h2>每天去哪、住哪、路上多久</h2>
+      <p class="sec-p">花费为两人合计 AED。住宿和租车另列，见住宿与预算两节。</p>
+    </div>
+    <div class="table-wrap">
+      <table class="tbl days-tbl" id="daysTbl"></table>
+    </div>
+    <div class="day-tabs" id="dayTabs" style="margin-top:clamp(24px,3vw,34px)"></div>
+    <div id="dayPanel" class="day-panel"></div>
+    <ul class="notes" id="routeNotes"></ul>
+  </div>
+</section>
+
 <!-- ============ 沿途画面 ============ -->
 <section id="gallery" class="sec sec-alt">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">沿途画面 · 12 张</p>
+      <p class="eyebrow">沿途画面 · 按行程顺序</p>
       <h2>会看到什么</h2>
       <p class="sec-p">
         照片全部来自 Wikimedia Commons，按行程顺序排列。点任意一张可以在地图上定位。
@@ -191,30 +219,12 @@
   </div>
 </section>
 
-<!-- ============ 逐日行程 ============ -->
-<section id="plan" class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">逐小时行程 · 路线 E</p>
-      <h2>四天，每半小时都有交代</h2>
-      <p class="sec-p">
-        驾车距离和时间大多来自 Google Maps 实测（2026-12-05 查询，不含停留）；带“约”或“估算”的是估算。
-        费用为两人合计的 AED。住宿和租车费用见住宿与预算两节，此处不重复计入。
-      </p>
-    </div>
-    <div class="day-tabs" id="dayTabs"></div>
-    <div id="dayPanel" class="day-panel"></div>
-    <ul class="notes" id="routeNotes"></ul>
-  </div>
-</section>
-
-<!-- ============ 方案比较 ============ -->
-<section id="compare" class="sec sec-alt">
+<!-- ============ 方案比较（仅去尼兹瓦） ============ -->
+<section id="compare" class="sec">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">方案比较</p>
-      <h2>为什么是路线 E</h2>
-      <p class="sec-p">最终版是路线 E：从迪拜坐大巴入境，在马斯喀特机场取车，先去尼兹瓦，再回马斯喀特。比较过的方案如下。</p>
+      <h2>为什么是这条路线</h2>
     </div>
     <div class="table-wrap">
       <table class="tbl compact-tbl" id="routeTbl"></table>
@@ -223,24 +233,25 @@
 </section>
 
 <!-- ============ 住宿 ============ -->
-<section id="stay" class="sec">
+<section id="stay" class="sec sec-alt">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">住宿 · Booking.com 指定日期实价</p>
-      <h2>三晚，只换一次酒店</h2>
+      <h2 id="stayH">三晚，只换一次酒店</h2>
       <p class="sec-p" id="hotelNote"></p>
     </div>
     <div id="hotelBlocks"></div>
+    <div id="hotelUpgrades"></div>
     <p class="foot-note" id="hotelMethod"></p>
   </div>
 </section>
 
 <!-- ============ 餐饮 ============ -->
-<section id="food" class="sec sec-alt">
+<section id="food" class="sec">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">餐饮 · 两人全程 <span id="foodTotal"></span></p>
-      <h2>Mandi、Shuwa 和南印度海鲜</h2>
+      <h2>吃什么</h2>
     </div>
     <div class="table-wrap">
       <table class="tbl food-tbl" id="foodTbl"></table>
@@ -250,7 +261,7 @@
 </section>
 
 <!-- ============ 海豚船 ============ -->
-<section id="boat" class="sec">
+<section id="boat" class="sec sec-alt">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">海豚船 · 四家比价</p>
@@ -278,10 +289,10 @@
 </section>
 
 <!-- ============ 租车 ============ -->
-<section id="car" class="sec sec-alt">
+<section id="car" class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">租车 · 机场航站楼内取还</p>
+      <p class="eyebrow">租车 · 机场航站楼内取还 · 两套方案相同</p>
       <h2>Goldcar Dzire，3 天 AED 253.59</h2>
     </div>
     <div class="table-wrap">
@@ -298,12 +309,12 @@
 </section>
 
 <!-- ============ 预算 ============ -->
-<section id="budget" class="sec">
+<section id="budget" class="sec sec-alt">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">两名成人详细预算 · 路线 E</p>
-      <h2>阿曼境内 AED 1,354，全程约 AED 1,700</h2>
-      <p class="sec-p">汇率按 1 OMR = 9.551 AED、1 USD = 3.6725 AED 换算。</p>
+      <p class="eyebrow">两名成人详细预算</p>
+      <h2 id="budH"></h2>
+      <p class="sec-p" id="budSub"></p>
     </div>
 
     <div class="bud-summary bud-summary-lg" id="budSummary"></div>
@@ -319,28 +330,31 @@
       <table class="tbl bud-tbl bud-extra" id="budExtraTbl"></table>
     </div>
 
+    <div id="budOptional"></div>
     <ul class="notes" id="budNotes"></ul>
   </div>
 </section>
 
-<!-- ============ 摄影 ============ -->
-<section id="photo" class="sec sec-alt">
+<!-- ============ 景点与拍照 ============ -->
+<section id="photo" class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">摄影指南 · 顺着光线走</p>
-      <h2>五个点，五段光</h2>
+      <p class="eyebrow">景点与拍照 · 顺着光线走</p>
+      <h2 id="photoH">五个点，五段光</h2>
       <p class="sec-p" id="photoIntro"></p>
     </div>
     <div class="photo-grid" id="photoGrid"></div>
+    <div id="photoTables"></div>
+    <div id="photoNotes"></div>
   </div>
 </section>
 
 <!-- ============ 预订清单 ============ -->
-<section id="book" class="sec">
+<section id="book" class="sec sec-alt">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">预订优先级</p>
-      <h2>今天先订那张大巴票</h2>
+      <h2>今天先办这两件事</h2>
       <p class="sec-p" id="bookingPriority"></p>
     </div>
 
@@ -359,7 +373,7 @@
 </section>
 
 <!-- ============ 未解决事项 / 局限 ============ -->
-<section id="notes" class="sec sec-alt">
+<section id="notes" class="sec">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">未解决信息、局限与假设</p>
@@ -397,8 +411,8 @@
 <footer class="foot">
   <div class="wrap foot-inner">
     <div>
-      <p class="foot-t">阿曼 4 天 3 晚自驾 · 路线 E · 2026 年 12 月 17–20 日</p>
-      <p class="foot-p">行程定稿于 2026-12-05。价格与库存会变动，出行前请复核。</p>
+      <p class="foot-t">阿曼 4 天 3 晚自驾 · <span id="footPlan"></span> · 2026 年 12 月 17–20 日</p>
+      <p class="foot-p">两套方案定稿于 2026-12-05 / 12-06。价格与库存会变动，出行前请复核。</p>
     </div>
     <div class="foot-meta">
       <p>地图数据 © OpenStreetMap 贡献者（ODbL）· 路由 OSRM · 照片 © Wikimedia Commons 各作者</p>
@@ -409,6 +423,8 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="assets/data.js"></script>
+<script src="assets/plan-nizwa.js"></script>
+<script src="assets/plan-muscat.js"></script>
 <script src="assets/routes.js"></script>
 <script src="assets/app.js"></script>
 </body>

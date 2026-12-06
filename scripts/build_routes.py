@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Build driving routes for the updated (Route E) itinerary with OSRM.
+"""Build driving routes for both plans with OSRM.
 
-Output: assets/routes.js  ->  window.__ROUTES__ = {...}
-Also prints a validation table (OSRM distance vs. the doc's Google-Maps figures).
+Output: assets/routes.js -> window.__ROUTES__ = { nizwa: {d1..d4}, muscat: {d1..d4}, bus: {...} }
+Also prints a validation table (OSRM distance vs. each doc's Google-Maps figures).
 """
 import json
 import math
@@ -19,71 +19,57 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "routes.js")
 POIS_JSON = os.path.join(ROOT, "data", "pois.json")
 
-# Fallback coordinates (lon, lat); data/pois.json wins when present.
-POI = {
-    "mct":              (58.27380, 23.59950),  # Muscat International Airport
-    "ruwi":             (58.54548, 23.59515),  # Ruwi Bus Station
-    "nizwa_hotel":      (57.53000, 22.93400),  # 尼兹瓦老城住宿
-    "souq":             (57.53469, 22.93430),  # Nizwa Souq / goat market
-    "cheese_prata":     (57.52900, 22.93170),  # Cheese Prata, Al Aqr
-    "turath":           (57.53500, 22.93400),  # Turath Al Mandi
-    "misfat":           (57.31141, 23.14063),  # Misfat Al Abriyeen
-    "bait_al_arab":     (57.61000, 22.87900),  # Bait Al Arab, Firq
-    "mih_hotel":        (58.43566, 23.59444),  # Muscat International Hotel
-    "muttrah_fort":     (58.56712, 23.62050),  # Muttrah Fort
-    "muttrah_corniche": (58.56300, 23.61900),  # Muttrah Corniche
-    "fish_house":       (58.54401, 23.60324),  # Fish House Restaurant, Ruwi
-    "marina":           (58.60636, 23.58200),  # Marina Bandar Al Rowdha
-    "ocean_basket":     (58.60500, 23.58300),  # Ocean Basket (near marina)
-    "bandar_jissah":    (58.65164, 23.54992),  # Bandar Jissah viewpoint
-    "qantab":           (58.62943, 23.56265),  # Qantab Beach
-    "yiti":             (58.65200, 23.51150),  # Yiti viewpoint
-    "mehrab":           (58.40200, 23.58200),  # Mehrab Mandi, Al Ghubrah South
-    "deira_bus":        (55.34690, 25.27600),  # Al Khanjry pickup, Deira (Dubai)
+PLANS = {
+    # 去尼兹瓦（路线 E）
+    "nizwa": {
+        "d1": ["mct", "nizwa_hotel"],
+        "d2": ["nizwa_hotel", "misfat", "bait_al_arab", "mih_hotel", "muttrah_fort",
+               "fish_house", "mih_hotel"],
+        "d3": ["mih_hotel", "marina", "bandar_jissah", "qantab", "yiti", "mehrab", "mih_hotel"],
+        "d4": ["mih_hotel", "mct"],
+    },
+    # 不去尼兹瓦（只玩马斯喀特一带）
+    "muscat": {
+        "d1": ["mct", "old_muscat", "sidab", "al_alam", "old_muscat"],
+        "d2": ["old_muscat", "fish_market", "old_muscat", "sidab", "marina", "ocean_basket",
+               "bandar_jissah", "qantab", "bandar_khayran", "yiti", "qantab",
+               "al_bustan_beach", "khaleefa", "old_muscat"],
+        "d3": ["old_muscat", "muttrah_souq", "qurum_beach", "muttrah_tower", "gisa"],
+        "d4": ["gisa", "mct"],
+    },
 }
 
-# day -> driving waypoints, in order
-DAYS = {
-    "d1": ["mct", "nizwa_hotel"],
-    "d2": ["nizwa_hotel", "misfat", "bait_al_arab", "mih_hotel", "muttrah_fort",
-           "fish_house", "mih_hotel"],
-    "d3": ["mih_hotel", "marina", "bandar_jissah", "qantab", "yiti", "mehrab", "mih_hotel"],
-    "d4": ["mih_hotel", "mct"],
-}
+# The intercity bus leg is drawn on its own small map, shared by both plans.
+EXTRA = {"bus": ["deira_bus", "ruwi"]}
 
-# The intercity bus leg is drawn on its own small map.
-EXTRA = {
-    "bus": ["deira_bus", "ruwi"],
-}
-
-# Plan figures from the doc (km, minutes) per leg, for validation only.
+# Plan figures from each doc (km, minutes) per leg, for validation only.
 PLAN = {
-    ("d1", 0): (150, 105),
-    ("d2", 0): (57, 55),
-    ("d2", 1): (61, 55),
-    ("d2", 2): (161, 94),
-    ("d2", 3): (20, 20),    # hotel -> Muttrah Fort
-    ("d2", 4): (5, 10),     # Muttrah -> Fish House (Ruwi)
-    ("d2", 5): (18, 20),    # Ruwi -> hotel
-    ("d3", 0): (26, 25),    # hotel -> marina
-    ("d3", 1): (8, 15),     # marina -> Bandar Jissah viewpoint
-    ("d3", 2): (5, 10),     # viewpoint -> Qantab
-    ("d3", 3): (10, 15),    # Qantab -> Yiti
-    ("d3", 4): (45, 45),    # Yiti -> Al Ghubra
-    ("d3", 5): (4, 7),      # Al Ghubra -> hotel
-    ("d4", 0): (19, 18),
+    "nizwa": {
+        ("d1", 0): (150, 105),
+        ("d2", 0): (57, 55), ("d2", 1): (61, 55), ("d2", 2): (161, 94),
+        ("d2", 3): (20, 20), ("d2", 4): (5, 10), ("d2", 5): (18, 20),
+        ("d3", 0): (26, 25), ("d3", 1): (8, 15), ("d3", 2): (5, 10),
+        ("d3", 3): (10, 15), ("d3", 4): (45, 45), ("d3", 5): (4, 7),
+        ("d4", 0): (19, 18),
+    },
+    "muscat": {
+        ("d1", 0): (45, 40), ("d1", 1): (1, 5), ("d1", 2): (2, 10), ("d1", 3): (2, 10),
+        ("d2", 0): (4, 10), ("d2", 1): (4, 10), ("d2", 2): (1, 5), ("d2", 3): (4, 10),
+        ("d2", 4): (3, 5), ("d2", 5): (10, 15), ("d2", 6): (5, 10), ("d2", 7): (15, 20),
+        ("d2", 8): (10, 15), ("d2", 9): (10, 15), ("d2", 10): (5, 10), ("d2", 11): (10, 15),
+        ("d2", 12): (8, 15),
+        ("d3", 0): (5, 10), ("d3", 1): (12, 20), ("d3", 2): (12, 20), ("d3", 3): (40, 35),
+        ("d4", 0): (4, 10),
+    },
 }
+
+PLAN_TOTALS = {"nizwa": (600, "约 600 km（燃油段按 630 km）"), "muscat": (210, "约 210 km")}
 
 
 def load_pois():
-    if not os.path.exists(POIS_JSON):
-        return POI
     with open(POIS_JSON, encoding="utf-8") as fh:
         data = json.load(fh)
-    coords = dict(POI)
-    for p in data.get("pois", []):
-        coords[p["id"]] = (p["lon"], p["lat"])
-    return coords
+    return {p["id"]: (p["lon"], p["lat"]) for p in data["pois"]}
 
 
 def dp_simplify(points, tol_m):
@@ -119,22 +105,22 @@ def dp_simplify(points, tol_m):
     return rec(points)
 
 
-def request(day_id, ids, tol=40.0):
-    coords = ";".join(f"{POI[i][0]},{POI[i][1]}" for i in ids)
+def request(poi, key, ids, tol=40.0):
+    coords = ";".join(f"{poi[i][0]},{poi[i][1]}" for i in ids)
     url = OSRM + coords + "?" + urllib.parse.urlencode(
         {"overview": "full", "geometries": "geojson", "steps": "false"})
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=90) as resp:
         payload = json.loads(resp.read().decode("utf-8"))
     if payload.get("code") != "Ok":
-        raise RuntimeError(f"OSRM {day_id}: {payload.get('code')} {payload.get('message')}")
+        raise RuntimeError(f"OSRM {key}: {payload.get('code')} {payload.get('message')}")
     route = payload["routes"][0]
     legs = [{"from": ids[i], "to": ids[i + 1],
              "km": round(l["distance"] / 1000.0, 1),
              "min": round(l["duration"] / 60.0)} for i, l in enumerate(route["legs"])]
     pts = [[round(c[0], 5), round(c[1], 5)] for c in route["geometry"]["coordinates"]]
     simp = dp_simplify(pts, tol)
-    return {"id": day_id, "waypoints": ids,
+    return {"id": key, "waypoints": ids,
             "km": round(route["distance"] / 1000.0, 1),
             "min": round(route["duration"] / 60.0),
             "legs": legs,
@@ -142,62 +128,65 @@ def request(day_id, ids, tol=40.0):
 
 
 def main():
-    global POI
-    POI = load_pois()
-    missing = [i for ids in list(DAYS.values()) + list(EXTRA.values())
-               for i in ids if i not in POI]
+    poi = load_pois()
+    missing = [i for days in PLANS.values() for ids in days.values() for i in ids if i not in poi]
+    missing += [i for ids in EXTRA.values() for i in ids if i not in poi]
     if missing:
         print("missing coordinates for:", sorted(set(missing)))
         return 1
 
     out = {}
-    total_km = total_min = 0
-    print(f"{'day':4s} {'from':>15s} -> {'to':<15s} {'OSRM km':>8s} {'plan km':>8s} "
-          f"{'OSRM min':>9s} {'plan min':>9s}")
-    print("-" * 80)
-    for day_id, ids in DAYS.items():
-        try:
-            r = request(day_id, ids)
-        except Exception as exc:  # noqa: BLE001
-            print(f"{day_id}: FAILED {exc}")
-            continue
-        out[day_id] = r
-        total_km += r["km"]
-        total_min += r["min"]
-        for i, leg in enumerate(r["legs"]):
-            pk, pm = PLAN.get((day_id, i), (None, None))
-            flag = ""
-            if pk and leg["km"] > 0:
-                ratio = leg["km"] / pk
-                if ratio > 1.5 or ratio < 0.7:
-                    flag = "  <-- check"
-            print(f"{day_id:4s} {leg['from']:>15s} -> {leg['to']:<15s} "
-                  f"{leg['km']:8.1f} {str(pk or '-'):>8s} {leg['min']:9d} {str(pm or '-'):>9s}{flag}")
-        print(f"{day_id:4s} {'':>15s}    {'TOTAL':<15s} {r['km']:8.1f} {'':>8s} {r['min']:9d}"
-              f"   ({len(r['line'])} pts)")
-        time.sleep(1.6)
-
-    print("-" * 80)
-    print(f"self-drive total: {total_km:.1f} km / {total_min} min ({total_min/60:.1f} h)"
-          f"   doc says ~600 km (fuel section: ~630 km)")
+    for plan_name, days in PLANS.items():
+        print(f"\n===== {plan_name} =====")
+        print(f"{'day':4s} {'from':>16s} -> {'to':<16s} {'OSRM km':>8s} {'plan km':>8s} "
+              f"{'OSRM min':>9s} {'plan min':>9s}")
+        print("-" * 82)
+        out[plan_name] = {}
+        total_km = total_min = 0
+        for day_id, ids in days.items():
+            try:
+                r = request(poi, day_id, ids)
+            except Exception as exc:  # noqa: BLE001
+                print(f"{day_id}: FAILED {exc}")
+                continue
+            out[plan_name][day_id] = r
+            total_km += r["km"]
+            total_min += r["min"]
+            for i, leg in enumerate(r["legs"]):
+                pk, pm = PLAN[plan_name].get((day_id, i), (None, None))
+                flag = ""
+                if pk and leg["km"] > 0:
+                    ratio = leg["km"] / pk
+                    if ratio > 2.2 or ratio < 0.45:
+                        flag = "  <-- check"
+                print(f"{day_id:4s} {leg['from']:>16s} -> {leg['to']:<16s} "
+                      f"{leg['km']:8.1f} {str(pk or '-'):>8s} {leg['min']:9d} "
+                      f"{str(pm or '-'):>9s}{flag}")
+            print(f"{day_id:4s} {'':>16s}    {'TOTAL':<16s} {r['km']:8.1f} {'':>8s} "
+                  f"{r['min']:9d}   ({len(r['line'])} pts)")
+            time.sleep(1.5)
+        doc_km, doc_note = PLAN_TOTALS[plan_name]
+        print("-" * 82)
+        print(f"{plan_name} self-drive total: {total_km:.1f} km / {total_min} min "
+              f"({total_min/60:.1f} h)   doc says {doc_note}  -> "
+              f"{(total_km-doc_km)/doc_km*100:+.0f}%")
 
     for key, ids in EXTRA.items():
         try:
-            r = request(key, ids, tol=120.0)
+            r = request(poi, key, ids, tol=120.0)
             out[key] = r
-            print(f"{key}: {r['km']:.1f} km / {r['min']} min ({len(r['line'])} pts)")
+            print(f"\nbus: {r['km']:.1f} km / {r['min']} min ({len(r['line'])} pts)")
         except Exception as exc:  # noqa: BLE001
-            print(f"{key}: FAILED {exc}")
-        time.sleep(1.6)
+            print(f"bus: FAILED {exc}")
+        time.sleep(1.5)
 
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write("// Driving geometry generated from OSRM (OpenStreetMap) - "
                  "coordinates are [lat, lon] for Leaflet.\n")
         fh.write("window.__ROUTES__ = ")
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write(";\n")
-    print(f"wrote {OUT}  ({os.path.getsize(OUT)/1024:.1f} KB)")
+    print(f"\nwrote {OUT}  ({os.path.getsize(OUT)/1024:.1f} KB)")
     return 0
 
 

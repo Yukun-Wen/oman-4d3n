@@ -1,12 +1,12 @@
 /* ==========================================================================
-   阿曼 4 天 3 晚自驾 · 路线 E — 交互与渲染
+   阿曼 4 天 3 晚自驾 · 两套方案 — 交互与渲染
    ========================================================================== */
 (function () {
   "use strict";
 
-  const D = window.DATA;
-  const ROUTES = window.__ROUTES__ || {};
-  const CREDITS = D.imgCredits || {};
+  const DATA = window.DATA;
+  const ALL = window.__ROUTES__ || {};
+  const CREDITS = DATA.imgCredits || {};
 
   /* ---------------- helpers ---------------- */
   const $ = (s, r = document) => r.querySelector(s);
@@ -21,17 +21,23 @@
   const DAY_COLOR = { 1: "#c2603a", 2: "#c98a1c", 3: "#0f8a72", 4: "#5a6b7a" };
   const dayColor = (id) => DAY_COLOR[id] || "#5a6b7a";
 
-  const POI_BY_ID = {};
-  D.pois.forEach((p) => { POI_BY_ID[p.id] = p; });
+  const imgUrl = (key, small) => (CREDITS[key] ? (small ? CREDITS[key].sm : CREDITS[key].file) : "");
 
-  function creditLine(key) {
-    const c = CREDITS[key];
-    if (!c) return "";
-    return `${esc(c.author)} · ${esc(c.license)}`;
-  }
-  function imgUrl(key, small) {
-    const c = CREDITS[key];
-    return c ? (small ? c.sm : c.file) : "";
+  /* ---------------- current plan ---------------- */
+  const PLAN_KEY = "oman-plan";
+  let currentKey = "nizwa";
+  let plan = null;
+  let ROUTES = null;
+  let POI_BY_ID = {};
+
+  function loadPlan(key) {
+    const k = DATA.plans[key] ? key : "nizwa";
+    currentKey = k;
+    plan = DATA.plans[k];
+    ROUTES = ALL[k] || {};
+    POI_BY_ID = {};
+    plan.pois.forEach((p) => { POI_BY_ID[p.id] = p; });
+    try { localStorage.setItem(PLAN_KEY, k); } catch (e) { /* ignore */ }
   }
 
   /* ======================================================================
@@ -56,27 +62,73 @@
   });
 
   /* ======================================================================
-     HERO STATS + VERDICT
+     PLAN SWITCH + CHOOSER
      ====================================================================== */
-  $("#statRow").innerHTML = D.stats.map((s) => `<li>
+  function renderSwitcher() {
+    $("#planSwitch").innerHTML = DATA.chooser.options.map((o, i) => {
+      const on = o.key === currentKey;
+      return `<button class="ps-btn${on ? " is-on" : ""}" data-plan="${o.key}" type="button"
+        aria-pressed="${on}">
+        <span class="ps-k">方案 ${i === 0 ? "A" : "B"}</span>
+        <span class="ps-t">${esc(o.label)}</span>
+        <span class="ps-s">${o.facts.slice(0, 2).map((f) => esc(f[1])).join(" · ")}</span>
+      </button>`;
+    }).join("");
+    $$(".ps-btn").forEach((b) => b.addEventListener("click", () => switchPlan(b.dataset.plan)));
+    $("#kickerPlan").textContent = plan.routeTag + " · 已定版";
+  }
+
+  function renderChooser() {
+    const C = DATA.chooser;
+    $("#chooseTitle").textContent = C.title;
+    $("#chooseLead").textContent = C.lead;
+    $("#chooseNote").textContent = C.note;
+    $("#choiceGrid").innerHTML = C.options.map((o) => {
+      const on = o.key === currentKey;
+      return `<button class="choice-card${on ? " is-selected" : ""}" data-plan="${o.key}" type="button">
+        <span class="choice-top">
+          <span class="choice-tag">${esc(o.routeTag)}</span>
+          <span class="choice-pick">${on ? "✓ 正在看这套" : "切到这套 →"}</span>
+        </span>
+        <span class="choice-name">${esc(o.label)}</span>
+        <span class="choice-headline">${esc(o.headline)}</span>
+        <span class="choice-points">${o.points.map((p) => `<span class="cp"><i></i>${esc(p)}</span>`).join("")}</span>
+        <span class="choice-facts">${o.facts.map((f) => `<span class="cf"><b>${esc(f[1])}</b><em>${esc(f[0])}</em></span>`).join("")}</span>
+        <span class="choice-best">适合：${esc(o.best)}</span>
+      </button>`;
+    }).join("");
+    $$(".choice-card").forEach((b) => b.addEventListener("click", () => {
+      switchPlan(b.dataset.plan);
+      $("#verdict").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+  }
+
+  /* ======================================================================
+     HERO + VERDICT
+     ====================================================================== */
+  function renderHero() {
+    $("#heroSub").textContent = plan.tagline;
+    $("#heroLead").textContent = plan.heroLead;
+    $("#footPlan").textContent = plan.name;
+    $("#statRow").innerHTML = plan.stats.map((s) => `<li>
       <span class="s-k">${esc(s.k)}</span>
       <span class="s-v">${esc(s.v)}<span class="s-u">${esc(s.unit)}</span></span>
-      <span class="s-s">${esc(s.sub)}</span>
-    </li>`).join("");
+      <span class="s-s">${esc(s.sub)}</span></li>`).join("");
+  }
 
-  (function () {
-    $("#verdictH").textContent = D.verdict.headline;
-    $("#verdictP").textContent = D.verdict.body;
-    $("#vcardGrid").innerHTML = D.verdict.cards.map((c) => `
+  function renderVerdict() {
+    $("#verdictH").textContent = plan.verdict.headline;
+    $("#verdictP").textContent = plan.verdict.body;
+    $("#vcardGrid").innerHTML = plan.verdict.cards.map((c) => `
       <article class="vcard" style="--vc:${esc(c.accent)}">
         <p class="v-k">${esc(c.k)}</p>
         <p class="v-v">${esc(c.v)}</p>
         <p class="v-t">${esc(c.t)}</p>
       </article>`).join("");
-  })();
+  }
 
   /* ======================================================================
-     MAPS — shared helpers
+     MAPS
      ====================================================================== */
   const BASES = {
     esri: { url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
@@ -125,7 +177,7 @@
     const seen = new Set();
     const out = [];
     days.forEach((d) => {
-      (D.dayOrder[d] || []).forEach((id) => {
+      (plan.dayOrder[d] || []).forEach((id) => {
         if (seen.has(id)) return;
         const p = POI_BY_ID[id];
         if (!p || !state.cats.has(p.cat)) return;
@@ -144,21 +196,24 @@
     });
   }
 
-  function labelTip(mk, p, side) {
-    if (!state.labels) return;
+  function labelOpts(p, day, permanent) {
+    return permanent
+      ? { permanent: true, direction: day <= 2 ? "right" : "left", offset: [15, 0],
+          className: "poi-label", opacity: 1 }
+      : { direction: "top", offset: [0, -14], className: "poi-label poi-label-hover", opacity: 1 };
+  }
+
+  /* Permanent labels only at street zoom — the Muttrah cluster packs eight
+     stops into ~2 km, so anything wider turns into a wall of text. A hover
+     tooltip is always bound, so a name is never more than a mouse-over away. */
+  function labelTip(mk, p, day) {
     const z = map ? map.getZoom() : 0;
-    // Cartographic rule: no labels at regional zoom, anchors above 10, food only
-    // at street level. Otherwise the Muscat cluster turns into a wall of text.
-    if (z < 10) return;
-    if (p.cat === "food" && z < 12) return;
-    mk.bindTooltip(p.name, {
-      permanent: true, direction: side || "right", offset: [15, 0],
-      className: "poi-label", opacity: 1,
-    });
+    const permanent = state.labels && z >= (p.cat === "food" ? 14 : 13);
+    mk.bindTooltip(p.name, labelOpts(p, day, permanent));
   }
 
   function initMap() {
-    map = L.map("leafletMap", { zoomControl: true, scrollWheelZoom: false }).setView([23.35, 58.5], 8);
+    map = L.map("leafletMap", { zoomControl: true, scrollWheelZoom: false }).setView([23.5, 58.5], 9);
     map.zoomControl.setPosition("bottomright");
     const cfg = BASES[state.base];
     tileLayer = L.tileLayer(cfg.url, Object.assign({ attribution: cfg.attr }, cfg.opts)).addTo(map);
@@ -167,11 +222,10 @@
     map.on("click focus", () => map.scrollWheelZoom.enable());
     map.on("mouseout", () => map.scrollWheelZoom.disable());
     map.on("zoomend", () => {
-      if (!state.labels) return;
       Object.keys(markerById).forEach((id) => {
         const rec = markerById[id];
         rec.marker.unbindTooltip();
-        labelTip(rec.marker, POI_BY_ID[id], rec.day <= 2 ? "right" : "left");
+        labelTip(rec.marker, POI_BY_ID[id], rec.day);
       });
       setLabelHint();
     });
@@ -205,7 +259,7 @@
         title: p.name, riseOnHover: true,
       }).addTo(markerGroup);
       mk.bindPopup(popupHtml(p, s), { maxWidth: 300 });
-      labelTip(mk, p, s.day === 1 || s.day === 2 ? "right" : "left");
+      labelTip(mk, p, s.day);
       mk.on("mouseover", () => {
         const n = mk.getElement() && mk.getElement().querySelector(".mk");
         if (n) n.classList.add("mk-hover");
@@ -302,9 +356,9 @@
   function setLabels(on) {
     state.labels = on;
     Object.keys(markerById).forEach((id) => {
-      const mk = markerById[id].marker;
-      mk.unbindTooltip();
-      if (on) labelTip(mk, POI_BY_ID[id], markerById[id].day <= 2 ? "right" : "left");
+      const rec = markerById[id];
+      rec.marker.unbindTooltip();
+      labelTip(rec.marker, POI_BY_ID[id], rec.day);
     });
     setLabelHint();
   }
@@ -313,9 +367,13 @@
     const hint = $("#labelHint");
     if (!hint) return;
     const z = map ? map.getZoom() : 0;
-    hint.textContent = !state.labels ? ""
-      : z < 10 ? "名称标注在放大到街道级（或先选某一天）后出现，避免在地域级视图里挤成一团。"
-        : z < 12 ? "餐饮与住宿的名称标注会再放大一些才出现。" : "";
+    if (!state.labels) {
+      hint.textContent = "名称标注已关闭；鼠标移到任意点上仍会显示地名。";
+      return;
+    }
+    hint.textContent = z < 13
+      ? "名称标注在放大到街区级（或先选某一天再放大）后常驻；现在把鼠标移到点上即可看名字。"
+      : z < 14 ? "餐饮与住宿的名称标注会再放大一些才出现。" : "";
   }
 
   function initMapControls() {
@@ -324,6 +382,7 @@
       b.classList.add("is-on");
       state.day = b.dataset.day;
       renderMap(true);
+      setLabelHint();
     }));
     $$(".cbtn").forEach((b) => b.addEventListener("click", () => {
       const cat = b.dataset.cat;
@@ -352,11 +411,10 @@
     });
   }
 
-  /* ---------------- bus mini-map ---------------- */
   function initBusMap() {
-    const r = ROUTES.bus;
+    const r = ALL.bus;
     if (!r) return;
-    busMap = L.map("busMap", { zoomControl: true, scrollWheelZoom: false, attributionControl: true });
+    busMap = L.map("busMap", { zoomControl: true, scrollWheelZoom: false });
     busMap.zoomControl.setPosition("bottomright");
     const cfg = BASES[state.base];
     busTileLayer = L.tileLayer(cfg.url, Object.assign({ attribution: cfg.attr }, cfg.opts)).addTo(busMap);
@@ -366,8 +424,8 @@
       dashArray: "9 6", className: "route-line",
     }).addTo(busMap).bindTooltip(`Al Khanjry 大巴 · ${fmt(r.km)} km · 约 ${Math.round(r.min / 60)} 小时`, { sticky: true });
 
-    const a = POI_BY_ID.deira_bus;
-    const b = POI_BY_ID.ruwi;
+    const a = DATA.plans.nizwa.pois.find((p) => p.id === "deira_bus");
+    const b = DATA.plans.nizwa.pois.find((p) => p.id === "ruwi");
     const icon = (label, color) => L.divIcon({
       className: "mk-wrap",
       html: `<div class="mk is-bus" style="--mc:${color}">${label}</div>`,
@@ -377,7 +435,7 @@
       .bindPopup(`<div class="pop"><p class="pop-e">12/17 06:15 上车</p>
         <p class="pop-t">${esc(a.name)}</p><p class="pop-n">${esc(a.note)}</p>
         <p class="pop-meta"><span>${a.lat.toFixed(4)}, ${a.lon.toFixed(4)}</span>
-        <span>${a.exact ? "OSM 精确位置" : "街区级估算位置"}</span></p></div>`)
+        <span>街区级估算位置</span></p></div>`)
       .bindTooltip("迪拜 Deira 上车点", { permanent: true, direction: "right", offset: [16, 0], className: "poi-label", opacity: 1 });
     L.marker([b.lat, b.lon], { icon: icon("马", "#0f8a72") }).addTo(busMap)
       .bindPopup(`<div class="pop"><p class="pop-e">12/17 约 14:00 到达</p>
@@ -390,10 +448,10 @@
   }
 
   /* ======================================================================
-     BUS SECTION
+     BUS (shared)
      ====================================================================== */
-  (function renderBus() {
-    const B = D.bus;
+  function renderBus() {
+    const B = DATA.bus;
     $("#busIntro").textContent = B.intro;
     $("#busMapNote").textContent = B.mapNote;
     $("#busTbl").innerHTML = `<thead><tr>${B.tableHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
@@ -402,14 +460,14 @@
     $("#busTips").innerHTML = B.tips.map((t) => `<li>${esc(t)}</li>`).join("");
     $("#busAlts").innerHTML = B.alternatives.map((t) => `<li>${esc(t)}</li>`).join("");
     $("#busEntry").textContent = B.entry;
-  })();
+  }
 
   /* ======================================================================
      DRIVE SUMMARY
      ====================================================================== */
-  (function renderDrive() {
+  function renderDrive() {
     let totPlan = 0, totOsrm = 0;
-    const cards = D.days.map((d) => {
+    const cards = plan.days.map((d) => {
       const r = ROUTES["d" + d.id] || {};
       totPlan += d.drive.planKm;
       totOsrm += r.km || 0;
@@ -424,82 +482,74 @@
       </div>`;
     }).join("");
 
+    const pct = totPlan ? ((totOsrm - totPlan) / totPlan) * 100 : 0;
     $("#driveGrid").innerHTML = cards + `<div class="drive-card" style="--dc:var(--ink)">
         <h4>自驾合计</h4>
         <p class="dc-d">4 天 · 不含停留</p>
         <p class="dc-n">${fmt(totOsrm)}<small>km</small></p>
-        <p class="dc-plan">原文估算约 600 km（燃油段按 630 km 算）</p>
-        <p class="dc-delta ok">${fmt(((totOsrm - 600) / 600) * 100, 0)}% vs 600 km</p>
+        <p class="dc-plan">计划分段合计 ${fmt0(totPlan)} km</p>
+        <p class="dc-delta ${Math.abs(pct) <= 15 ? "ok" : "off"}">${pct >= 0 ? "+" : ""}${fmt(pct, 0)}% vs 计划</p>
       </div>`;
 
-    $("#driveNote").textContent =
-      "计划值来自原文的 Google Maps 实测（2026-12-05 查询，不含停留）；实测值由本项目调用 OSRM 在 OpenStreetMap 路网上实时计算，"
-      + "刷新页面即为当次请求结果，不含交通与停留。OSRM 的时长估算普遍长于 Google 的实时路况，因此以计划值为准，实测值用于核对坐标与路网是否吻合。";
-  })();
+    $("#driveNote").textContent = (plan.driveNote ? plan.driveNote + "  " : "")
+      + "计划值来自原文的 Google Maps 实测；实测值由本项目调用 OSRM 在 OpenStreetMap 路网上实时计算，不含交通与停留。"
+      + "OSRM 的时长估算普遍长于 Google 的实时路况，所以以计划值为准，实测值用于核对坐标与路网是否吻合。";
+  }
 
   /* ======================================================================
-     GALLERY
+     DAYS SUMMARY + TIMELINE
      ====================================================================== */
-  (function renderGallery() {
-    $("#galleryGrid").innerHTML = D.gallery.map((g, i) => {
-      const c = CREDITS[g.img] || {};
-      return `<figure class="gcard" data-poi="${esc(g.poi || "")}">
-        <div class="gcard-img">
-          <img src="${esc(imgUrl(g.img, false))}" alt="${esc(g.title)}" loading="lazy">
-          <span class="gcard-idx">${String(i + 1).padStart(2, "0")}</span>
-        </div>
-        <figcaption>
-          <h3>${esc(g.title)}</h3>
-          <p>${esc(g.text)}</p>
-          ${g.note ? `<p class="gcard-note">${esc(g.note)}</p>` : ""}
-          <p class="gcard-credit">© <a href="${esc(c.page || "#")}" target="_blank" rel="noopener">${esc(c.author)}</a>
-            · ${esc(c.license)} · Wikimedia Commons</p>
-        </figcaption>
-      </figure>`;
-    }).join("");
+  function renderDaysSummary() {
+    const tbl = $("#daysTbl");
+    const sum = plan.daysSummary;
+    if (!sum) {
+      tbl.innerHTML = `<thead><tr><th>日期</th><th>行程</th><th>住哪</th><th>计划驾驶</th></tr></thead>`
+        + `<tbody>${plan.days.map((d) => `<tr>
+            <td class="route-hl">${esc(d.date)} ${esc(d.wd)}</td>
+            <td><strong>${esc(d.title)}</strong> — ${esc(d.summary)}</td>
+            <td>—</td><td class="num">${fmt0(d.drive.planKm)} km · ${esc(d.drive.planShort)}</td>
+          </tr>`).join("")}</tbody>`;
+      return;
+    }
+    tbl.innerHTML = `<thead><tr>${plan.daysSummaryHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
+      + `<tbody>${sum.map((r) => `<tr>${r.map((c, i) =>
+        `<td${i === 0 ? ' class="route-hl"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  }
 
-    $$("#galleryGrid .gcard").forEach((f) => {
-      f.addEventListener("click", (ev) => {
-        if (ev.target.tagName === "A") return;
-        if (f.dataset.poi) focusPoi(f.dataset.poi);
-      });
-    });
-    $("#galleryCredit").textContent =
-      "全部照片来自 Wikimedia Commons，按各自许可使用（CC0 / CC BY / CC BY-SA），作者与许可见每张图下方链接。"
-      + "其中 Yiti 一张为阿曼海岸通用照片（CC0），并非 Yiti 实拍。";
-  })();
-
-  /* ======================================================================
-     DAY TABS + TIMELINE
-     ====================================================================== */
   function renderDayTabs() {
-    $("#dayTabs").innerHTML = D.days.map((d) => `
-      <button class="day-tab${d.id === 1 ? " is-on" : ""}" data-day="${d.id}"
+    const ids = plan.days.map((d) => d.id);
+    if (!ids.includes(Number(state.day))) state.day = "all";
+    $("#dayTabs").innerHTML = plan.days.map((d) => `
+      <button class="day-tab${state.day === String(d.id) ? " is-on" : ""}" data-day="${d.id}"
         style="--dt:${dayColor(d.id)}" type="button">
         <span class="dt-d">${esc(d.date)} ${esc(d.wd)}</span>
         <span class="dt-t">${esc(d.title)}</span>
         <span class="dt-k">${fmt0(d.drive.planKm)} km · ${esc(d.drive.planShort)}</span>
       </button>`).join("");
     $$(".day-tab").forEach((b) => b.addEventListener("click", () => {
-      $$(".day-tab").forEach((x) => x.classList.remove("is-on"));
-      b.classList.add("is-on");
-      const id = Number(b.dataset.day);
-      renderDay(id);
-      // keep the map in step with the itinerary tab you are reading
-      $$(".dbtn").forEach((x) => x.classList.toggle("is-on", x.dataset.day === String(id)));
-      state.day = String(id);
+      const id = String(b.dataset.day);
+      if (state.day === id) {
+        state.day = "all";
+        $$(".dbtn").forEach((x) => x.classList.toggle("is-on", x.dataset.day === "all"));
+        $$(".day-tab").forEach((x) => x.classList.remove("is-on"));
+      } else {
+        state.day = id;
+        $$(".day-tab").forEach((x) => x.classList.toggle("is-on", x.dataset.day === id));
+        $$(".dbtn").forEach((x) => x.classList.toggle("is-on", x.dataset.day === id));
+      }
+      renderDay(Number(id));
       renderMap(true);
       setLabelHint();
     }));
-    renderDay(1);
-    $("#routeNotes").innerHTML = D.routeNotes.map((n) => `<li>${esc(n)}</li>`).join("");
+    renderDay(ids[0]);
+    $("#routeNotes").innerHTML = (plan.routeNotes || []).map((n) => `<li>${esc(n)}</li>`).join("");
   }
 
   const costCell = (c) => (c === "0" ? "免费" : esc(c));
 
   function renderDay(id) {
-    const d = D.days.find((x) => x.id === id);
-    const rows = D.timeline[id] || [];
+    const d = plan.days.find((x) => x.id === id);
+    const rows = plan.timeline[id] || [];
     const r = ROUTES["d" + id] || {};
     $("#dayPanel").innerHTML = `
       <div class="dp-head" style="--dp:${dayColor(id)}">
@@ -521,7 +571,6 @@
           ${t.poi ? `<button class="tl-map" data-poi="${esc(t.poi)}" type="button">地图 ↗</button>` : "<span></span>"}
         </li>`).join("")}
       </ul>`;
-
     $$(".tl-map", $("#dayPanel")).forEach((b) => b.addEventListener("click", () => {
       const p = POI_BY_ID[b.dataset.poi];
       if (p && !state.cats.has(p.cat)) {
@@ -534,11 +583,53 @@
   }
 
   /* ======================================================================
-     TABLES
+     GALLERY
      ====================================================================== */
-  (function routeTable() {
-    $("#routeTbl").innerHTML = `<thead><tr>${D.routeCompareHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
-      + `<tbody>${D.routeCompare.map((r) => {
+  function renderGallery() {
+    const sec = $("#gallery");
+    const nav = $("#navGallery");
+    if (!plan.gallery || !plan.gallery.length) {
+      sec.style.display = "none";
+      if (nav) nav.style.display = "none";
+      return;
+    }
+    sec.style.display = "";
+    if (nav) nav.style.display = "";
+    $("#galleryGrid").innerHTML = plan.gallery.map((g, i) => {
+      const c = CREDITS[g.img] || {};
+      return `<figure class="gcard" data-poi="${esc(g.poi || "")}">
+        <div class="gcard-img">
+          <img src="${esc(imgUrl(g.img, false))}" alt="${esc(g.title)}" loading="lazy">
+          <span class="gcard-idx">${String(i + 1).padStart(2, "0")}</span>
+        </div>
+        <figcaption>
+          <h3>${esc(g.title)}</h3>
+          <p>${esc(g.text)}</p>
+          ${g.note ? `<p class="gcard-note">${esc(g.note)}</p>` : ""}
+          <p class="gcard-credit">© <a href="${esc(c.page || "#")}" target="_blank" rel="noopener">${esc(c.author)}</a>
+            · ${esc(c.license)} · Wikimedia Commons</p>
+        </figcaption>
+      </figure>`;
+    }).join("");
+    $$("#galleryGrid .gcard").forEach((f) => {
+      f.addEventListener("click", (ev) => {
+        if (ev.target.tagName === "A") return;
+        if (f.dataset.poi) focusPoi(f.dataset.poi);
+      });
+    });
+    $("#galleryCredit").textContent =
+      "全部照片来自 Wikimedia Commons，按各自许可使用（CC0 / CC BY / CC BY-SA），作者与许可见每张图下方链接。";
+  }
+
+  /* ======================================================================
+     COMPARE (plan A only)
+     ====================================================================== */
+  function renderCompare() {
+    const sec = $("#compare");
+    if (!plan.compareRows) { sec.style.display = "none"; return; }
+    sec.style.display = "";
+    $("#routeTbl").innerHTML = `<thead><tr>${plan.compareHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
+      + `<tbody>${plan.compareRows.map((r) => {
         const taken = r[4] === "采用";
         return `<tr${taken ? ' class="is-taken"' : ""}>${r.map((c, i) => {
           if (i === 0) return `<td class="route-hl">${esc(c)}</td>`;
@@ -546,80 +637,22 @@
           return `<td>${esc(c)}</td>`;
         }).join("")}</tr>`;
       }).join("")}</tbody>`;
-  })();
-
-  (function foodTable() {
-    $("#foodTotal").textContent = D.foodTotal;
-    $("#foodTbl").innerHTML = `<thead><tr>${D.foodHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
-      + `<tbody>${D.food.map((r) => `<tr>${r.map((c, i) =>
-        `<td${i === 4 ? ' class="num"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`
-      + `<tfoot><tr class="total"><td colspan="4">合计（两人）</td><td class="num">${esc(D.foodTotal)}</td></tr></tfoot>`;
-    $("#foodNotes").innerHTML = D.foodNotes.map((n) => `<li>${esc(n)}</li>`).join("");
-  })();
-
-  (function boatTable() {
-    $("#boatIntro").textContent = D.boatIntro;
-    $("#boatTbl").innerHTML = `<thead><tr>${D.boatHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
-      + `<tbody>${D.boats.map((b) => `<tr${b.best ? ' class="is-best-row"' : ""}>
-        <td>${b.best ? "★ " : ""}${esc(b.op)}</td>
-        <td class="num">${esc(b.pp)}</td>
-        <td class="num"><strong>${esc(b.total)}</strong></td>
-        <td>${esc(b.time)}</td>
-        <td>${esc(b.inc)}</td>
-        <td>${esc(b.contact)}</td>
-        <td>${esc(b.status)}</td>
-      </tr>`).join("")}</tbody>`;
-    $("#mustAsk").innerHTML = D.mustAsk.map((x) => `<li>${esc(x)}</li>`).join("");
-    $("#boatNote").textContent = D.boatNote;
-    $("#waText").textContent = D.whatsapp;
-  })();
-
-  (function copyWa() {
-    const btn = $("#copyWa");
-    btn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(D.whatsapp);
-      } catch (e) {
-        const ta = document.createElement("textarea");
-        ta.value = D.whatsapp;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); } catch (e2) { /* ignore */ }
-        document.body.removeChild(ta);
-      }
-      btn.textContent = "已复制 ✓";
-      btn.classList.add("ok");
-      setTimeout(() => { btn.textContent = "复制"; btn.classList.remove("ok"); }, 1900);
-    });
-  })();
-
-  (function carTable() {
-    $("#carTbl").innerHTML = `<thead><tr>${D.carHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
-      + `<tbody>${D.cars.map((c) => `<tr${c.best ? ' class="is-best-row"' : ""}>
-        <td>${c.best ? "★ " : ""}${esc(c.plan)}</td>
-        <td>${esc(c.model)}</td>
-        <td class="num"><strong>${esc(c.total)}</strong></td>
-        <td>${esc(c.ins)}</td>
-        <td>${esc(c.dep)}</td>
-        <td>${esc(c.note)}</td>
-      </tr>`).join("")}</tbody>`;
-    $("#carNotes").innerHTML = D.carNotes.map((n) => `<li>${esc(n)}</li>`).join("");
-    $("#licence").innerHTML = D.licence.map((x) => `<li>${esc(x)}</li>`).join("");
-  })();
+  }
 
   /* ======================================================================
      HOTELS
      ====================================================================== */
-  (function hotels() {
-    $("#hotelNote").textContent = D.hotelNote;
-    $("#hotelMethod").textContent = D.hotelMethod;
-    $("#hotelBlocks").innerHTML = D.hotels.map((blk) => `
+  function renderHotels() {
+    $("#stayH").textContent = plan.hotels.length > 1
+      ? `${plan.hotels.reduce((n, b) => n + 1, 0)} 个住处，只换一次酒店`
+      : "住在这一带";
+    $("#hotelNote").textContent = plan.hotelNote;
+    $("#hotelMethod").textContent = plan.hotelMethod || "";
+    $("#hotelBlocks").innerHTML = plan.hotels.map((blk) => `
       <div class="hotel-block">
         <h3 class="hotel-city">${esc(blk.city)}</h3>
         <div class="hotel-cards">
-          ${blk.rows.map((h) => `<article class="hcard${h.tag === "激进版" ? " is-best" : ""}">
+          ${blk.rows.map((h) => `<article class="hcard${h.tag === "激进版" || h.tag === "已选" ? " is-best" : ""}">
             <div class="hcard-top">
               <p class="hcard-name">${esc(h.name)}</p>
               <span class="hcard-tag">${esc(h.tag)}</span>
@@ -635,88 +668,170 @@
             <p class="hcard-why">${esc(h.why)}</p>
           </article>`).join("")}
         </div>
-        <p class="excluded">${esc(blk.excluded)}</p>
+        ${blk.excluded ? `<p class="excluded">${esc(blk.excluded)}</p>` : ""}
       </div>`).join("");
+
+    const up = $("#hotelUpgrades");
+    if (!plan.hotelUpgrades || !plan.hotelUpgrades.length) {
+      up.innerHTML = "";
+    } else {
+      up.innerHTML = `<h3 class="mini-h">万豪系升级选项（不在预算内）</h3>
+        <ul class="notes">${plan.hotelUpgrades.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>`;
+    }
+  }
+
+  /* ======================================================================
+     FOOD
+     ====================================================================== */
+  function renderFood() {
+    $("#foodTotal").textContent = plan.foodTotal;
+    $("#foodTbl").innerHTML = `<thead><tr>${plan.foodHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
+      + `<tbody>${plan.food.map((r) => `<tr>${r.map((c, i) =>
+        `<td${i === r.length - 1 ? ' class="num"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`
+      + `<tfoot><tr class="total"><td colspan="${plan.foodHead.length - 1}">合计（两人）</td>
+         <td class="num">${esc(plan.foodTotal)}</td></tr></tfoot>`;
+    $("#foodNotes").innerHTML = plan.foodNotes.map((n) => `<li>${esc(n)}</li>`).join("");
+  }
+
+  /* ======================================================================
+     BOAT
+     ====================================================================== */
+  function renderBoat() {
+    const B = plan.boat;
+    $("#boatIntro").textContent = B.intro;
+    $("#boatTbl").innerHTML = `<thead><tr>${B.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
+      + `<tbody>${B.rows.map((b) => `<tr${b.best ? ' class="is-best-row"' : ""}>
+        <td>${b.best ? "★ " : ""}${esc(b.op)}</td>
+        <td class="num">${esc(b.pp)}</td>
+        <td class="num"><strong>${esc(b.total)}</strong></td>
+        <td>${esc(b.time)}</td>
+        <td>${esc(b.inc)}</td>
+        <td>${esc(b.contact)}</td>
+        <td>${esc(b.status)}</td>
+      </tr>`).join("")}</tbody>`;
+    $("#mustAsk").innerHTML = B.mustAsk.map((x) => `<li>${esc(x)}</li>`).join("");
+    $("#boatNote").textContent = DATA.commonNotes.dolphinGeneral;
+    $("#waText").textContent = B.whatsapp;
+  }
+
+  (function copyWa() {
+    const btn = $("#copyWa");
+    btn.addEventListener("click", async () => {
+      const txt = plan.boat.whatsapp;
+      try {
+        await navigator.clipboard.writeText(txt);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e2) { /* ignore */ }
+        document.body.removeChild(ta);
+      }
+      btn.textContent = "已复制 ✓";
+      btn.classList.add("ok");
+      setTimeout(() => { btn.textContent = "复制"; btn.classList.remove("ok"); }, 1900);
+    });
   })();
+
+  /* ======================================================================
+     CAR
+     ====================================================================== */
+  function renderCar() {
+    $("#carTbl").innerHTML = `<thead><tr>${DATA.carHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
+      + `<tbody>${DATA.cars.map((c) => `<tr${c.best ? ' class="is-best-row"' : ""}>
+        <td>${c.best ? "★ " : ""}${esc(c.plan)}</td>
+        <td>${esc(c.model)}</td>
+        <td class="num"><strong>${esc(c.total)}</strong></td>
+        <td>${esc(c.ins)}</td>
+        <td>${esc(c.dep)}</td>
+        <td>${esc(c.note)}</td>
+      </tr>`).join("")}</tbody>`;
+    $("#carNotes").innerHTML = plan.carNotes.map((n) => `<li>${esc(n)}</li>`).join("");
+    $("#licence").innerHTML = DATA.licence.map((x) => `<li>${esc(x)}</li>`).join("");
+  }
 
   /* ======================================================================
      BUDGET
      ====================================================================== */
   const COLOR_BY_ITEM = {
-    "住宿 3 晚": "#7a5ea8", "租车": "#c2603a", "燃油": "#c98a1c",
-    "停车": "#5a6b7a", "餐饮": "#b2792a", "海豚船": "#0f8a72",
-    "马特拉堡垒": "#8a6d3b", "东海岸观景台": "#8a8172",
+    "住宿 3 晚": "#7a5ea8", "租车": "#c2603a", "燃油": "#c98a1c", "停车": "#5a6b7a",
+    "餐饮": "#b2792a", "海豚船": "#0f8a72", "马特拉堡垒": "#8a6d3b",
+    "东海岸观景台": "#8a8172", "鱼市、Sidab、观景台、蓝眼泪海滩、老集市、瞭望塔、Qurum": "#8a8172",
   };
 
-  (function budget() {
-    const total = D.budgetTotal, per = D.budgetPerPerson, over = total - D.budgetTarget;
+  function renderBudget() {
+    const B = plan.budget;
+    const over = B.total - B.target;
+    $("#budH").textContent = `阿曼境内 AED ${fmt0(B.total)}，全程约 AED ${fmt0(B.grand)}`;
+    $("#budSub").textContent = DATA.commonNotes.currency;
+
     $("#budSummary").innerHTML = `
       <div class="bs"><span class="bs-k">阿曼境内（两人）</span>
-        <span class="bs-v">${fmt(total)}<small>AED</small></span></div>
+        <span class="bs-v">${fmt(B.total)}<small>AED</small></span></div>
       <div class="bs"><span class="bs-k">每人</span>
-        <span class="bs-v">${fmt(per)}<small>AED</small></span></div>
-      <div class="bs"><span class="bs-k">超预算 AED ${fmt0(D.budgetTarget)}</span>
+        <span class="bs-v">${fmt(B.perPerson)}<small>AED</small></span></div>
+      <div class="bs"><span class="bs-k">超预算 AED ${fmt0(B.target)}</span>
         <span class="bs-v over">+${fmt(over)}<small>AED</small></span></div>
-      <div class="bs"><span class="bs-k">全程合计（含大巴等）</span>
-        <span class="bs-v">${fmt0(D.budgetGrand)}<small>AED</small></span></div>
+      <div class="bs"><span class="bs-k">全程合计</span>
+        <span class="bs-v">${fmt0(B.grand)}<small>AED</small></span></div>
       <div class="bs"><span class="bs-k">全程每人</span>
-        <span class="bs-v">${fmt0(D.budgetGrandPer)}<small>AED</small></span></div>`;
+        <span class="bs-v">${fmt0(B.grandPer)}<small>AED</small></span></div>`;
 
-    const max = Math.max.apply(null, D.budget.map((b) => b.lean)) || 1;
-    $("#budBars").innerHTML = D.budget.slice().sort((a, b) => b.lean - a.lean).map((x) => `
-      <div class="bar-row${x.lean === 0 ? " is-zero" : ""}">
+    const max = Math.max.apply(null, B.rows.map((r) => r.amount)) || 1;
+    $("#budBars").innerHTML = B.rows.slice().sort((a, b) => b.amount - a.amount).map((x) => `
+      <div class="bar-row${x.amount === 0 ? " is-zero" : ""}">
         <span class="bar-lab" title="${esc(x.item)}">${esc(x.item)}</span>
         <span class="bar-track"><span class="bar-fill"
-          style="--bc:${COLOR_BY_ITEM[x.item] || "#0f8a72"};width:${Math.max(1.2, (x.lean / max) * 100)}%"></span></span>
-        <span class="bar-val">${x.lean === 0 ? "0" : fmt(x.lean)}</span>
+          style="--bc:${COLOR_BY_ITEM[x.item] || "#0f8a72"};width:${Math.max(1.2, (x.amount / max) * 100)}%"></span></span>
+        <span class="bar-val">${x.amount === 0 ? "0" : fmt(x.amount)}</span>
       </div>`).join("");
 
-    $("#budTbl").innerHTML = `<thead><tr>${D.budgetHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
-      + `<tbody>${D.budget.map((b) => `<tr>
-        <td class="route-hl">${esc(b.item)}</td>
-        <td>${esc(b.basis)}</td>
-        <td class="num">${b.lean === 0 ? "0" : fmt(b.lean)}</td>
-        <td>${esc(b.status)}</td>
+    $("#budTbl").innerHTML = `<thead><tr>${B.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
+      + `<tbody>${B.rows.map((b) => `<tr>
+        <td class="route-hl">${esc(b.item)}</td><td>${esc(b.basis)}</td>
+        <td class="num">${b.amount === 0 ? "0" : fmt(b.amount)}</td><td>${esc(b.status)}</td>
       </tr>`).join("")}</tbody>
       <tfoot>
-        <tr><td colspan="2">小计</td><td class="num">${fmt(D.budgetSubtotal)}</td><td></td></tr>
-        <tr><td colspan="2">应急金 5%</td><td class="num">${fmt(D.budgetReserve)}</td><td></td></tr>
-        <tr class="total"><td colspan="2">阿曼境内合计</td><td class="num">${fmt(D.budgetTotal)}</td>
-          <td>每人约 ${fmt(D.budgetPerPerson)}</td></tr>
+        <tr><td colspan="2">小计</td><td class="num">${fmt(B.subtotal)}</td><td></td></tr>
+        <tr><td colspan="2">应急金 5%</td><td class="num">${fmt(B.reserve)}</td><td></td></tr>
+        <tr class="total"><td colspan="2">阿曼境内合计</td><td class="num">${fmt(B.total)}</td>
+          <td>每人约 ${fmt(B.perPerson)}</td></tr>
       </tfoot>`;
 
-    $("#budExtraTbl").innerHTML = `<thead><tr>${D.budgetHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
-      + `<tbody>${D.budgetExtra.map((r) => `<tr>
+    $("#budExtraTbl").innerHTML = `<thead><tr>${B.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
+      + `<tbody>${B.extra.map((r) => `<tr>
         <td class="route-hl">${esc(r[0])}</td><td>${esc(r[1])}</td>
         <td class="num">${fmt(r[2])}</td><td>${esc(r[3])}</td>
       </tr>`).join("")}</tbody>
-      <tfoot><tr class="total"><td colspan="2">全程合计</td><td class="num">约 ${fmt0(D.budgetGrand)}</td>
-        <td>每人约 ${fmt0(D.budgetGrandPer)}</td></tr></tfoot>`;
+      <tfoot><tr class="total"><td colspan="2">全程合计</td><td class="num">约 ${fmt0(B.grand)}</td>
+        <td>每人约 ${fmt0(B.grandPer)}</td></tr></tfoot>`;
 
-    $("#budNotes").innerHTML = D.budgetNotes.map((n) => `<li>${esc(n)}</li>`).join("");
-  })();
+    $("#budOptional").innerHTML = (B.optional && B.optional.length)
+      ? `<h3 class="mini-h">可选加项（未计入）</h3>
+         <ul class="notes">${B.optional.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>` : "";
+
+    $("#budNotes").innerHTML = B.notes.map((n) => `<li>${esc(n)}</li>`).join("");
+  }
 
   /* ======================================================================
-     PHOTO
+     SPOTS (photo cards) + photo tables
      ====================================================================== */
-  (function photo() {
-    $("#photoIntro").textContent = D.photoIntro;
-    $("#photoGrid").innerHTML = D.photo.map((p) => {
+  function renderSpots() {
+    $("#photoH").textContent = plan.key === "nizwa" ? "五个点，五段光" : "十三个点，一条光线的顺序";
+    $("#photoIntro").textContent = plan.spotsIntro;
+    $("#photoGrid").innerHTML = plan.spots.map((p) => {
       const c = CREDITS[p.img] || {};
       return `<article class="pcard">
         <div class="pcard-img">
-          <img src="${esc(imgUrl(p.img, false))}" alt="${esc(p.name)}" loading="lazy">
+          <img src="${esc(imgUrl(p.img, false))}" alt="${esc(p.title)}" loading="lazy">
           <span class="pcard-when">${esc(p.when)}</span>
         </div>
         <div class="pcard-body">
-          <h3>${esc(p.name)}</h3>
-          <dl>
-            <div><dt>光线</dt><dd>${esc(p.light)}</dd></div>
-            <div><dt>机位</dt><dd>${esc(p.spot)}</dd></div>
-            <div><dt>构图</dt><dd>${esc(p.comp)}</dd></div>
-            <div><dt>独特主体</dt><dd>${esc(p.subject)}</dd></div>
-            <div><dt>限制与安全</dt><dd>${esc(p.safety)}</dd></div>
-          </dl>
+          <h3>${esc(p.title)}</h3>
+          <dl>${p.fields.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
           <div class="p-foot">
             <span class="p-credit">© <a href="${esc(c.page || "#")}" target="_blank" rel="noopener">${esc(c.author)}</a> · ${esc(c.license)}</span>
             <button data-poi="${esc(p.poi)}" type="button">在地图上看 ↗</button>
@@ -725,15 +840,30 @@
       </article>`;
     }).join("");
     $$("#photoGrid button").forEach((b) => b.addEventListener("click", () => focusPoi(b.dataset.poi)));
-  })();
+
+    const pt = $("#photoTables");
+    pt.innerHTML = (plan.photoTables || []).map((t) => `
+      <h3 class="mini-h">${esc(t.title)}</h3>
+      <div class="table-wrap"><table class="tbl wide-tbl">${
+        `<thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
+        + `<tbody>${t.rows.map((r) => `<tr>${r.map((c, i) =>
+          `<td${i === 0 ? ' class="route-hl num"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`}</table></div>`
+    ).join("");
+
+    const pn = $("#photoNotes");
+    pn.innerHTML = (plan.photoNotes && plan.photoNotes.length)
+      ? `<h3 class="mini-h">${esc(plan.photoNotesHead || "拍摄要点")}</h3>
+         <div class="notegrid">${plan.photoNotes.map(([k, v]) => `
+           <div class="ng"><span class="ng-k">${esc(k)}</span><span class="ng-v">${esc(v)}</span></div>`).join("")}</div>`
+      : "";
+  }
 
   /* ======================================================================
      CHECKLIST
      ====================================================================== */
-  const CK_KEY = "oman-checklist-v2";
   let ckState = {};
-  try { ckState = JSON.parse(localStorage.getItem(CK_KEY) || "{}") || {}; } catch (e) { ckState = {}; }
-  const saveCk = () => { try { localStorage.setItem(CK_KEY, JSON.stringify(ckState)); } catch (e) { /* ignore */ } };
+  try { ckState = JSON.parse(localStorage.getItem("oman-checklist-v3") || "{}") || {}; } catch (e) { ckState = {}; }
+  const saveCk = () => { try { localStorage.setItem("oman-checklist-v3", JSON.stringify(ckState)); } catch (e) { /* ignore */ } };
 
   function updateProgress() {
     const all = $$("#checkBlocks input[type=checkbox]");
@@ -742,9 +872,9 @@
     $("#progLabel").textContent = `${done} / ${all.length} 项已完成`;
   }
 
-  (function checklist() {
-    $("#bookingPriority").textContent = D.bookingPriority;
-    $("#checkBlocks").innerHTML = D.checklist.map((g) => `
+  function renderChecklist() {
+    $("#bookingPriority").textContent = plan.bookingPriority;
+    $("#checkBlocks").innerHTML = plan.checklist.map((g) => `
       <div class="ck-group">
         <h3>${esc(g.group)}</h3>
         <ul class="ck-list">
@@ -768,54 +898,91 @@
     });
     updateProgress();
 
-    $("#dlTbl").innerHTML = `<thead><tr>${D.deadlineHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
-      + `<tbody>${D.deadlines.map((r) => `<tr>${r.map((c, i) =>
+    $("#dlTbl").innerHTML = `<thead><tr>${plan.deadlineHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
+      + `<tbody>${plan.deadlines.map((r) => `<tr>${r.map((c, i) =>
         `<td${i === 1 ? ' class="num"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
-  })();
+  }
 
   /* ======================================================================
-     OPEN ITEMS / LIMITS / SOURCES
+     NOTES / SOURCES
      ====================================================================== */
-  (function notes() {
-    $("#mustConfirm").textContent = D.openIntro;
-    $("#openTbl").innerHTML = `<thead><tr>${D.openHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
-      + `<tbody>${D.openItems.map((r) => `<tr>${r.map((c, i) =>
+  function renderNotes() {
+    $("#mustConfirm").textContent = plan.openIntro;
+    $("#openTbl").innerHTML = `<thead><tr>${plan.openHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
+      + `<tbody>${plan.openItems.map((r) => `<tr>${r.map((c, i) =>
         `<td${i === 0 ? ' class="route-hl"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
 
-    $("#limitsList").innerHTML = D.limits.research.map((x) => `<li>${esc(x)}</li>`).join("");
-    $("#assumeList").innerHTML = D.limits.assumptions.map((x) => `<li>${esc(x)}</li>`).join("");
-    $("#daylightList").innerHTML = D.daylight.map((x) => `<li>${esc(x)}</li>`).join("");
+    $("#limitsList").innerHTML = plan.limits.research.map((x) => `<li>${esc(x)}</li>`).join("");
+    $("#assumeList").innerHTML = plan.limits.assumptions.map((x) => `<li>${esc(x)}</li>`).join("");
+    $("#daylightList").innerHTML = plan.daylight.map((x) => `<li>${esc(x)}</li>`).join("");
 
     $("#confTbl").innerHTML = `<thead><tr><th>信息类别</th><th>包含的内容</th></tr></thead>`
-      + `<tbody>${D.confidence.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody>`;
-
-    $("#srcList").innerHTML = D.sources.map((s) => `<li><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join("");
-  })();
+      + `<tbody>${plan.confidence.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody>`;
+    $("#srcList").innerHTML = plan.sources.map((s) => `<li><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join("");
+  }
 
   /* ======================================================================
-     SCROLL REVEAL
+     SWITCH
      ====================================================================== */
-  (function reveal() {
-    if (!("IntersectionObserver" in window)) return;
-    const secs = $$("main > section");
-    secs.forEach((s) => s.classList.add("js-reveal"));
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.04 });
-    secs.forEach((s) => io.observe(s));
-    requestAnimationFrame(() => {
-      secs.forEach((s) => { if (s.getBoundingClientRect().top < window.innerHeight) s.classList.add("in"); });
-    });
-  })();
+  function renderAll() {
+    renderSwitcher();
+    renderChooser();
+    renderHero();
+    renderVerdict();
+    renderBus();
+    renderDrive();
+    renderDaysSummary();
+    renderDayTabs();
+    renderGallery();
+    renderCompare();
+    renderHotels();
+    renderFood();
+    renderBoat();
+    renderCar();
+    renderBudget();
+    renderSpots();
+    renderChecklist();
+    renderNotes();
+    $("#poiCount").textContent = String(plan.pois.length - 1);
+  }
+
+  function switchPlan(key) {
+    if (!DATA.plans[key] || key === currentKey) return;
+    loadPlan(key);
+    // reset map filters so the new plan starts clean
+    state.day = "all";
+    state.activePoi = null;
+    $$(".dbtn").forEach((x) => x.classList.toggle("is-on", x.dataset.day === "all"));
+    renderAll();
+    if (map) { renderMap(true); setLabelHint(); }
+  }
 
   /* ======================================================================
      BOOT
      ====================================================================== */
-  $("#poiCount").textContent = String(D.pois.length - 1);
-  renderDayTabs();
+  let savedPlan = null;
+  try { savedPlan = localStorage.getItem(PLAN_KEY); } catch (e) { /* ignore */ }
+  const hashPlan = (/plan=([\w-]+)/.exec(location.hash || "") || [])[1];
+  loadPlan(hashPlan || savedPlan || "nizwa");
+
   initMapControls();
   initMap();
   initBusMap();
+  renderAll();
+
+  (function reveal() {
+    if (!("IntersectionObserver" in window)) return;
+    $$("main > section").forEach((s) => s.classList.add("js-reveal"));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.04 });
+    $$("main > section").forEach((s) => io.observe(s));
+    requestAnimationFrame(() => {
+      $$("main > section").forEach((s) => {
+        if (s.getBoundingClientRect().top < window.innerHeight) s.classList.add("in");
+      });
+    });
+  })();
 
   let rt;
   window.addEventListener("resize", () => {
@@ -825,9 +992,4 @@
       if (busMap) busMap.invalidateSize();
     }, 220);
   });
-
-  (function deepLink() {
-    const m = /poi=([\w-]+)/.exec(location.hash || "");
-    if (m && POI_BY_ID[m[1]]) setTimeout(() => focusPoi(m[1]), 600);
-  })();
 })();
